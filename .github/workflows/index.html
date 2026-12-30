@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Spectrum Tech Mastery — Free Roadmaps &amp; Progress Tracker</title>
+  <meta name="theme-color" content="#090d16" />
+  <meta name="description" content="3 separate 100% free tech mastery roadmaps (175 days total) with offline progress tracking, lab setup checklist, and study journal." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tech Mastery" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #090d16;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #059669, #0891b2);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(8, 145, 178, 0.35);
+    }
+    .track-active-cyber {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #6ee7b7;
+    }
+    .track-active-hardware {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fcd34d;
+    }
+    .track-active-webdev {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 shadow-lg shadow-emerald-500/20">
+            <i data-lucide="terminal" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">Full-Spectrum Tech Mastery</h1>
+            <p class="text-xs text-slate-400">3 Separate 100% Free Roadmaps &bull; 175 Total Days</p>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1 rounded-xl bg-slate-900/90 p-1 border border-slate-800" aria-label="Primary Navigation">
+          <button id="nav-dashboard" data-tab="dashboard" class="nav-btn tab-active flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm">
+            <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+            <span>Dashboard</span>
+          </button>
+          <button id="nav-schedule" data-tab="schedule" class="nav-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition sm:text-sm">
+            <i data-lucide="calendar-days" class="h-4 w-4"></i>
+            <span id="nav-schedule-label">Daily Plan</span>
+          </button>
+          <button id="nav-setup" data-tab="setup" class="nav-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition sm:text-sm">
+            <i data-lucide="laptop" class="h-4 w-4"></i>
+            <span>Lab Setup</span>
+          </button>
+          <button id="nav-vault" data-tab="vault" class="nav-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition sm:text-sm">
+            <i data-lucide="book-open" class="h-4 w-4"></i>
+            <span>Vault &amp; Log</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Separate Roadmap Track Switcher -->
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-3" role="tablist" aria-label="Roadmap Tracks">
+        <button id="track-btn-cyber" data-track="cyber" class="track-switch-btn flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-left transition hover:border-slate-600">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="shield-check" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+            <div class="min-w-0">
+              <div class="truncate text-xs font-bold text-white">1. Code &amp; Cyber Mastery</div>
+              <div class="truncate text-[11px] text-slate-400">Linux, Python, Hacking, Data &amp; Crypto Security</div>
+            </div>
+          </div>
+          <span id="track-badge-cyber" class="ml-2 shrink-0 rounded-md bg-slate-950/80 px-2 py-0.5 text-[11px] font-bold text-emerald-300">0/91</span>
+        </button>
+
+        <button id="track-btn-hardware" data-track="hardware" class="track-switch-btn flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-left transition hover:border-slate-600">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="cpu" class="h-4 w-4 shrink-0 text-amber-400"></i>
+            <div class="min-w-0">
+              <div class="truncate text-xs font-bold text-white">2. Hardware &amp; Laptop Engineering</div>
+              <div class="truncate text-[11px] text-slate-400">Build a Laptop from Memory, Silicon &amp; Firmware</div>
+            </div>
+          </div>
+          <span id="track-badge-hardware" class="ml-2 shrink-0 rounded-md bg-slate-950/80 px-2 py-0.5 text-[11px] font-bold text-amber-300">0/42</span>
+        </button>
+
+        <button id="track-btn-webdev" data-track="webdev" class="track-switch-btn flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-left transition hover:border-slate-600">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="globe" class="h-4 w-4 shrink-0 text-sky-400"></i>
+            <div class="min-w-0">
+              <div class="truncate text-xs font-bold text-white">3. Web Design &amp; Full-Stack Dev</div>
+              <div class="truncate text-[11px] text-slate-400">UI/UX Design, React/TS, APIs &amp; Live Deploy</div>
+            </div>
+          </div>
+          <span id="track-badge-webdev" class="ml-2 shrink-0 rounded-md bg-slate-950/80 px-2 py-0.5 text-[11px] font-bold text-sky-300">0/42</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-6xl px-4 py-6 pb-16">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Active Track Banner -->
+      <div class="glass-card rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="active-track-pill" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 border border-emerald-500/30">Active Roadmap</span>
+          <h2 id="active-track-title" class="mt-1 text-lg font-extrabold text-white">Code &amp; Cyber Mastery</h2>
+          <p id="active-track-subtitle" class="text-xs text-slate-400">13-week integrated roadmap pairing software development, Linux CLI, networking, ethical hacking, defense, data mining, and crypto/Bitcoin mining &amp; cryptojacking defense.</p>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Combined All-Track Mastery</div>
+          <div id="all-tracks-summary" class="text-sm font-extrabold text-white">0 / 175 total days (0%)</div>
+        </div>
+      </div>
+
+      <!-- Top KPI Strip -->
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+            <span>Track Progress</span>
+            <i data-lucide="trophy" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-percent" class="text-2xl font-extrabold text-white sm:text-3xl">0%</span>
+            <span id="kpi-days" class="text-xs font-medium text-emerald-400">0 / 91 days</span>
+          </div>
+          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="kpi-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+            <span>Active Streak</span>
+            <i data-lucide="flame" class="h-4 w-4 text-amber-400"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-streak" class="text-2xl font-extrabold text-white sm:text-3xl">0</span>
+            <span class="text-xs text-slate-400">consecutive days</span>
+          </div>
+          <p id="kpi-week-label" class="mt-2 text-xs text-slate-400">Starting Week 1, Day 1</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+            <span>3-Device Lab Ready</span>
+            <i data-lucide="cpu" class="h-4 w-4 text-cyan-400"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-setup" class="text-2xl font-extrabold text-white sm:text-3xl">0 / 12</span>
+            <span class="text-xs text-cyan-400">steps</span>
+          </div>
+          <button id="btn-goto-setup" class="mt-2 text-xs font-semibold text-cyan-300 hover:text-cyan-200 underline-offset-2 hover:underline">Open setup checklist &rarr;</button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+            <span>Writeups &amp; Notes</span>
+            <i data-lucide="notebook-pen" class="h-4 w-4 text-violet-400"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-notes" class="text-2xl font-extrabold text-white sm:text-3xl">0</span>
+            <span class="text-xs text-violet-300">logged days</span>
+          </div>
+          <button id="btn-goto-vault" class="mt-2 text-xs font-semibold text-violet-300 hover:text-violet-200 underline-offset-2 hover:underline">View study log &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Daily Time Budget + Up Next Card -->
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <!-- Up Next Card -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-2 flex flex-col justify-between border-emerald-500/30">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 border border-emerald-500/30">
+                <i data-lucide="play" class="h-3.5 w-3.5"></i>
+                Up Next on This Track
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-slate-400">Daily Pace:</span>
+                <div class="flex rounded-lg bg-slate-900 p-0.5 border border-slate-800">
+                  <button data-pace="60" class="pace-btn rounded-md px-2 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">60m</button>
+                  <button data-pace="90" class="pace-btn rounded-md px-2 py-1 text-xs font-semibold bg-emerald-600 text-white transition">90m</button>
+                  <button data-pace="120" class="pace-btn rounded-md px-2 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">120m</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="up-next-content" class="mt-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div id="up-next-actions" class="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-800 pt-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Pillar Mastery Chart -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">Pillar Mastery</h2>
+              <p id="pillar-chart-subtitle" class="text-xs text-slate-400">Completion across this track's skills</p>
+            </div>
+            <i data-lucide="bar-chart-3" class="h-4 w-4 text-cyan-400"></i>
+          </div>
+          <div class="relative mt-4 h-64 w-full">
+            <canvas id="pillarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phases Overview -->
+      <div>
+        <div class="mb-3 flex items-center justify-between">
+          <h2 id="phases-section-heading" class="text-base font-bold text-white">Track Phases</h2>
+          <span class="text-xs text-slate-400">Click any phase to jump into its daily schedule</span>
+        </div>
+        <div id="phase-cards-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY SCHEDULE VIEW -->
+    <section id="view-schedule" class="hidden space-y-5">
+      <!-- Filter Bar -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="phase-filter-bar">
+            <!-- Populated dynamically per track -->
+          </div>
+          <div class="text-xs font-medium text-slate-400" id="schedule-count-label">Showing days</div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div class="relative">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+            <input id="search-input" type="text" placeholder="Search topic, tool, hardware part, or lab..." class="w-full rounded-xl border border-slate-700 bg-slate-900 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none sm:text-sm" />
+          </div>
+
+          <select id="pillar-select" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none sm:text-sm">
+            <!-- Populated dynamically per track -->
+          </select>
+
+          <select id="status-select" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none sm:text-sm">
+            <option value="all">All Statuses</option>
+            <option value="todo">Remaining (To Do)</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Days List Container -->
+      <div id="schedule-list" class="space-y-6">
+        <!-- Populated dynamically by week -->
+      </div>
+    </section>
+
+    <!-- 3-DEVICE LAB SETUP VIEW -->
+    <section id="view-setup" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">Zero-Cost 3-Device Lab &amp; Hardware Bench</h2>
+            <p class="mt-1 text-sm text-slate-400">Built for your Galaxy Tab A11+ (with Bluetooth keyboard &amp; mouse), Galaxy S26 Ultra, and spare iPhone 15 — covering Cyber, Hardware Engineering, and Full-Stack Web Dev.</p>
+          </div>
+          <span id="setup-progress-badge" class="rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-500/30">0 / 12 Ready</span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-emerald-500/30 bg-slate-900/80 p-4">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <i data-lucide="tablet" class="h-4 w-4"></i>
+              Galaxy Tab A11+ (Workstation)
+            </div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">Primary coding, hardware-sim &amp; hacking deck. Run Chrome Desktop Mode for TryHackMe, PortSwigger, Nand2Tetris Web IDE, Figma/CodePen, Full Stack Open, and pwn.college. Use Termux for SSH, Git, Python, Node.js, C (<code class="text-emerald-300">clang</code>), and <code class="text-emerald-300">mitmweb</code>.</p>
+          </div>
+          <div class="rounded-xl border border-cyan-500/30 bg-slate-900/80 p-4">
+            <div class="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+              <i data-lucide="smartphone" class="h-4 w-4"></i>
+              Galaxy S26 Ultra (Second Screen)
+            </div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">Dedicated reference, video lecture, and teardown screen. Keep Obsidian open for hardware pinouts, command cheat sheets &amp; writeups, iFixit teardown photos, and Professor Messer A+/Security+ or CS50x lectures playing beside your Tab.</p>
+          </div>
+          <div class="rounded-xl border border-violet-500/30 bg-slate-900/80 p-4">
+            <div class="flex items-center gap-2 text-violet-400 font-bold text-sm">
+              <i data-lucide="shield-alert" class="h-4 w-4"></i>
+              Spare iPhone 15 (Test Sandbox)
+            </div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">Isolated test target &amp; mobile QA device. Proxy its Wi-Fi traffic through your Tab A11+'s <code class="text-violet-300">mitmweb</code> for security labs, and test your live deployed responsive websites on real iOS Safari.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-white">Pre-Flight Setup Checklist (All 3 Tracks)</h3>
+        <p class="mt-1 text-xs text-slate-400">Check each item off as you set up your free accounts, Termux toolchains, and hardware/web sandboxes.</p>
+        <div id="setup-checklist" class="mt-4 space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT & STUDY LOG VIEW -->
+    <section id="view-vault" class="hidden space-y-6">
+      <!-- Export / Import Controls -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Backup, Sync &amp; Export All 3 Roadmaps</h2>
+            <p class="mt-1 text-xs text-slate-400">Checkboxes, confidence ratings, and notes across all 3 tracks save automatically in this browser. Export anytime to move between your Tab A11+ and S26 Ultra or paste into Obsidian.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-export-md" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition">
+              <i data-lucide="file-text" class="h-3.5 w-3.5"></i> Export Obsidian (.md)
+            </button>
+            <button id="btn-export-csv" class="inline-flex items-center gap-1.5 rounded-xl bg-cyan-600 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-500 transition">
+              <i data-lucide="table" class="h-3.5 w-3.5"></i> Export CSV
+            </button>
+            <button id="btn-export-json" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-700 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-600 transition">
+              <i data-lucide="download" class="h-3.5 w-3.5"></i> Backup JSON
+            </button>
+            <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+              <i data-lucide="upload" class="h-3.5 w-3.5"></i> Restore JSON
+              <input id="input-import-json" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-open-reset" class="inline-flex items-center gap-1.5 rounded-xl bg-rose-950/80 border border-rose-500/40 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-900/60 transition">
+              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Free Resource Vault -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Verified 100% Free 2026 Platform Vault</h2>
+            <p class="mt-1 text-xs text-slate-400">Every single resource across Code &amp; Cyber, Hardware &amp; Laptop Engineering, and Web Design &amp; Full-Stack Dev.</p>
+          </div>
+        </div>
+        <div id="resource-vault-grid" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Consolidated Study Notes & Writeup Log -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">Your Study Journal &amp; Lab Writeups (All Tracks)</h2>
+            <p class="mt-1 text-xs text-slate-400">Every note you save on any roadmap day appears here automatically.</p>
+          </div>
+          <span id="journal-count-badge" class="rounded-full bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">0 entries</span>
+        </div>
+        <div id="study-journal-list" class="mt-4 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-Page Reset Confirmation Modal (No confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-center gap-3 text-rose-400">
+        <i data-lucide="alert-triangle" class="h-6 w-6"></i>
+        <h3 class="text-base font-bold text-white">Reset All Progress?</h3>
+      </div>
+      <p class="mt-2 text-sm text-slate-300">This will clear all checked days, setup steps, confidence ratings, and saved notes across all 3 roadmaps. Consider clicking <strong>Backup JSON</strong> first.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-cancel-reset" class="rounded-xl bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700">Cancel</button>
+        <button id="btn-confirm-reset" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Page Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-emerald-200 shadow-xl">
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED 2026 FREE RESOURCES (ALL 3 TRACKS)
+    // =========================================================================
+    const RESOURCES = [
+      // Track 1: Code & Cyber
+      { name: "TryHackMe (Pre Security & 650+ Free Rooms)", track: "Code & Cyber", category: "Ethical Hacking & Networking", url: "https://tryhackme.com/path/outline/presecurity", desc: "Browser-based labs covering computer fundamentals, OS, networking, web basics, Nmap, Burp Suite, and beginner CTFs." },
+      { name: "freeCodeCamp Python Curriculum", track: "Code & Cyber", category: "Coding & Dev", url: "https://www.freecodecamp.org/learn/python-v9", desc: "587 interactive steps from Python basics, loops, and dictionaries to OOP, data structures, and algorithms." },
+      { name: "MIT Missing Semester (2026 Lectures)", track: "Code & Cyber", category: "Linux & CLI", url: "https://missing.csail.mit.edu/2026/", desc: "Free MIT course on the Shell, CLI tools, Debugging & Profiling, Git, Packaging, Agentic Coding, and Code Quality." },
+      { name: "PortSwigger Web Security Academy", track: "Code & Cyber", category: "Ethical Hacking", url: "https://portswigger.net/web-security", desc: "100% free interactive web hacking labs: SQLi, XSS, Auth, Business Logic, API Testing, NoSQLi, and Web LLM/MCP attacks." },
+      { name: "OverTheWire: Bandit", track: "Code & Cyber", category: "Linux & CLI", url: "https://overthewire.org/wargames/bandit/", desc: "Terminal-only SSH wargame that builds real Linux command-line muscle memory from Level 0 to 34." },
+      { name: "pwn.college (ASU Hacking Dojo)", track: "Code & Cyber", category: "Defense & Systems", url: "https://pwn.college", desc: "Free university-grade Linux, assembly, and systems security dojo running terminal + VS Code right in your browser." },
+      { name: "Harvard CS50x (2026 on freeCodeCamp)", track: "All Tracks", category: "Computer Science", url: "https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/", desc: "Full 25-hour 2026 university computer science course covering C, memory, algorithms, Python, SQL, and web." },
+      { name: "Professor Messer (Security+ SY0-701)", track: "Code & Cyber", category: "Defense & Systems", url: "https://www.professormesser.com/category/security-plus/", desc: "Free SY0-701 Security+ video lessons and monthly study groups for core cybersecurity theory." },
+      { name: "picoCTF", track: "Code & Cyber", category: "Ethical Hacking", url: "https://picoctf.org/", desc: "Free Capture The Flag practice gym spanning web exploitation, cryptography, forensics, and reverse engineering." },
+      { name: "CyberDefenders (Free Blue Team Labs)", track: "Code & Cyber", category: "Defense & Systems", url: "https://cyberdefenders.org/", desc: "Defensive security challenges in log analysis, network/endpoint forensics, threat hunting, and incident response." },
+      // Track 1: Data Mining & Crypto/Bitcoin Mining (Week 13)
+      { name: "freeCodeCamp: Data Analysis with Python", track: "Code & Cyber", category: "Data Mining & Analysis", url: "https://www.freecodecamp.org/learn/data-analysis-with-python", desc: "Free Python data analysis certification covering CSV/SQL ingestion, NumPy, pandas DataFrames, cleaning, Matplotlib, and Seaborn." },
+      { name: "pandas Official Getting Started Tutorials", track: "Code & Cyber", category: "Data Mining & Analysis", url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/", desc: "Official PyData tutorials for reading/writing CSV, SQL & JSON, filtering DataFrames, groupby summaries, reshaping tables, and time series." },
+      { name: "Kaggle Learn: Pandas & Intro to SQL", track: "Code & Cyber", category: "Data Mining & Analysis", url: "https://www.kaggle.com/learn", desc: "Free short, browser-based interactive courses in Python, Pandas, Intro/Advanced SQL, Data Cleaning, and Intro to Machine Learning." },
+      { name: "Kaggle Learn: Intro to SQL", track: "Code & Cyber", category: "Data Mining & SQL", url: "https://www.kaggle.com/learn/intro-to-sql", desc: "Hands-on 3-hour free course on SELECT, WHERE, GROUP BY, HAVING, JOIN, and organizing queries on large datasets." },
+      { name: "SQLite Official Documentation", track: "Code & Cyber", category: "Data Mining & SQL", url: "https://www.sqlite.org/", desc: "Public-domain embedded SQL database engine documentation; runs natively inside Termux on Android alongside Python's sqlite3 module." },
+      { name: "EFF: hiQ v. LinkedIn (CFAA & Scraping Law)", track: "Code & Cyber", category: "Data Mining Legal", url: "https://www.eff.org/cases/hiq-v-linkedin", desc: "Electronic Frontier Foundation overview of CFAA boundaries and public web scraping legality vs. unauthorized access and Terms of Service." },
+      { name: "California DOJ: CCPA Official Guide", track: "Code & Cyber", category: "Privacy & Compliance", url: "https://oag.ca.gov/privacy/ccpa", desc: "Official consumer privacy rights guide covering CCPA disclosure, deletion, opt-out, and sensitive personal information limits." },
+      { name: "Bitcoin Whitepaper (bitcoin.org)", track: "Code & Cyber", category: "Crypto & Proof-of-Work", url: "https://bitcoin.org/bitcoin.pdf", desc: "Original peer-to-peer electronic cash paper explaining cryptographic signatures, distributed timestamps, and Proof-of-Work consensus." },
+      { name: "Learn Me A Bitcoin: Beginners Guide", track: "Code & Cyber", category: "Crypto & Proof-of-Work", url: "https://learnmeabitcoin.com/beginners/", desc: "Free 60-minute mobile-friendly walkthrough of nodes, mining, blocks, difficulty, transactions, keys, addresses, and digital signatures." },
+      { name: "IRS: Digital Assets & Mining Tax Guidance", track: "Code & Cyber", category: "Crypto Legal & Tax", url: "https://www.irs.gov/filing/digital-assets", desc: "Official U.S. federal guidance on treating digital assets as property, reporting mining rewards as income, basis tracking, and Form 1099-DA." },
+      { name: "MITRE ATT&CK T1496: Resource Hijacking", track: "Code & Cyber", category: "Cryptojacking Defense", url: "https://attack.mitre.org/techniques/T1496/", desc: "Enterprise threat framework documenting unauthorized cryptomining TTPs, high-CPU/pool detection strategies, and defensive mitigations." },
+      // Track 2: Hardware & Laptop Engineering
+      { name: "Professor Messer CompTIA A+ 220-1201 (V15)", track: "Hardware & Laptop", category: "Laptop & PC Hardware", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/", desc: "63 free videos covering Laptop Hardware, Motherboards, CPUs, RAM, Drives/RAID, POST, Displays, Power & Troubleshooting." },
+      { name: "Nand2Tetris (Build a Computer from Scratch)", track: "Hardware & Laptop", category: "Digital Logic & CPU", url: "https://www.nand2tetris.org/", desc: "100% free open-source course where you build a modern computer from NAND gates up through ALU, RAM, CPU, Assembler & OS." },
+      { name: "iFixit: The Free Repair Manual", track: "Hardware & Laptop", category: "Teardowns & Assembly", url: "https://www.ifixit.com/", desc: "64,000+ free step-by-step laptop & electronics teardown guides (displays, motherboards, cooling, batteries, SSDs, Wi-Fi)." },
+      // Track 3: Web Design & Full-Stack Dev
+      { name: "The Odin Project (Full-Stack Web)", track: "Web Design & Dev", category: "Frontend & Full-Stack", url: "https://www.theodinproject.com/", desc: "Open-source project-based curriculum covering HTML, CSS, JavaScript, Git, React, Node.js, and real portfolio builds." },
+      { name: "Full Stack Open (University of Helsinki)", track: "Web Design & Dev", category: "React, TS, CI/CD & Docker", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack", desc: "Free 2026–2027 university MOOC covering React, State Management, TypeScript, GraphQL, Testing, CI/CD, Containers & SQL." },
+      { name: "The Odin Project (freeCodeCamp Remix)", track: "Web Design & Dev", category: "HTML, CSS & JS", url: "https://www.freecodecamp.org/learn/the-odin-project", desc: "Interactive browser-based exercises for HTML Foundations, CSS Box Model, Flexbox, and JavaScript fundamentals." }
+    ];
+
+    const SETUP_STEPS = [
+      { id: "s1", device: "Tab A11+", title: "Install Termux (F-Droid) & run pkg update && pkg upgrade", detail: "Install openssh, git, python, nodejs, clang, and nano so your tablet handles Linux, Python, JS, and C." },
+      { id: "s2", device: "Tab A11+", title: "Enable Chrome Desktop Mode & bookmark the core portals", detail: "TryHackMe, freeCodeCamp, The Odin Project, PortSwigger, pwn.college, Nand2Tetris, iFixit, and Full Stack Open." },
+      { id: "s3", device: "Tab A11+", title: "Create free accounts on GitHub, TryHackMe, PortSwigger & pwn.college", detail: "Use a dedicated learning email or alias and store credentials in Bitwarden." },
+      { id: "s4", device: "Tab A11+", title: "Initialize your local Git identity & create a learning-log repo", detail: "Run git config --global user.name and user.email in Termux; push every weekly build to GitHub." },
+      { id: "s5", device: "Tab A11+", title: "Install mitmproxy (mitmweb) in Termux for Phase 3 web proxying", detail: "Gives you a browser-based HTTP/HTTPS intercepting proxy on your tablet without needing a PC." },
+      { id: "s6", device: "S26 Ultra", title: "Set up an Obsidian vault: Linux, Code, Hardware, WebDev, Writeups", detail: "Keep your S26 Ultra as your always-on second screen for pinouts, cheat sheets, and study notes." },
+      { id: "s7", device: "S26 Ultra", title: "Bookmark Professor Messer (A+ 220-1201 & Security+), CS50x & iFixit", detail: "Watch hardware teardowns & lectures on S26 Ultra while coding or simulating on your Tab A11+." },
+      { id: "s8", device: "iPhone 15", title: "Isolate spare iPhone 15 as a clean proxy & mobile web QA sandbox", detail: "Sign out of personal accounts; use it to test mitmweb traffic and preview your live websites on iOS Safari." },
+      { id: "s9", device: "Hardware", title: "Set up Nand2Tetris free online IDE / tools bookmark", detail: "Run hardware logic gate & CPU simulations right in your tablet browser with zero paid hardware needed." },
+      { id: "s10", device: "Hardware", title: "Pick 1 modular laptop reference model on iFixit (e.g., ThinkPad T480)", detail: "Use its free teardown guide as your visual anatomy blueprint until you grab a budget laptop to rebuild hands-on." },
+      { id: "s11", device: "Web Dev", title: "Enable GitHub Pages (free) for live internet deployments", detail: "Publish real HTML/CSS/JS & React builds straight from your GitHub repos to live HTTPS URLs." },
+      { id: "s12", device: "All Devices", title: "Lock in your daily pace (60m / 90m / 120m) & pick your starting track", detail: "You can run one track at a time or alternate days (e.g., M/W/F Cyber, T/Th Hardware, Sat/Sun Web Dev)." }
+    ];
+
+    // =========================================================================
+    // 3 SEPARATE ROADMAPS DEFINITION
+    // =========================================================================
+    const TRACKS = {
+      cyber: {
+        id: "cyber",
+        name: "Code & Cyber Mastery",
+        shortName: "Code & Cyber",
+        subtitle: "13-week (91-day) integrated roadmap pairing Linux CLI, Python, networking, ethical hacking, defense, data mining, and crypto/Bitcoin mining & cryptojacking defense.",
+        accent: "emerald",
+        phases: [
+          { id: 1, name: "Phase 1: Foundations", weeks: "Weeks 1–3 (Days 1–21)", focus: "Linux CLI, Git, Python Basics & Core Networking", color: "emerald" },
+          { id: 2, name: "Phase 2: Build the Web", weeks: "Weeks 4–6 (Days 22–42)", focus: "HTML/CSS/JS, SQL, HTTP Internals & Python Automation", color: "cyan" },
+          { id: 3, name: "Phase 3: Break the Web", weeks: "Weeks 7–9 (Days 43–63)", focus: "PortSwigger Labs, mitmweb Proxy, OWASP & Beginner CTFs", color: "amber" },
+          { id: 4, name: "Phase 4: Systems & Defense", weeks: "Weeks 10–12 (Days 64–84)", focus: "pwn.college, Blue Team Logs, Security+ & Capstone", color: "violet" },
+          { id: 5, name: "Phase 5: Data Mining & Crypto", weeks: "Week 13 (Days 85–91)", focus: "pandas/SQL Analysis, Legal Bounds, PoW/Bitcoin, Tax & Cryptojacking Defense", color: "amber" }
+        ],
+        pillars: ["Linux & CLI", "Coding & Dev", "Networking & Web", "Ethical Hacking", "Defense & Systems"],
+        days: [
+          // PHASE 1 (DAYS 1-21)
+          { day: 1, phase: 1, week: 1, pillar: "Linux & CLI", title: "Shell Basics & Termux Kickoff", learn: "MIT Missing Semester 2026 Lecture 1: Introduction to the Shell", lab: "OverTheWire Bandit Levels 0–3 over Termux SSH", deliverable: "Connect via SSH and log 10 essential Linux commands in Obsidian", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 2, phase: 1, week: 1, pillar: "Ethical Hacking", title: "How Cyber Security Works", learn: "TryHackMe Pre Security Sec. 1: Offensive & Defensive Intro", lab: "Complete Offensive Security Intro & Defensive Security Intro rooms", deliverable: "Write a 5-bullet comparison of Red Team vs. Blue Team workflows", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 3, phase: 1, week: 1, pillar: "Coding & Dev", title: "Python Variables, Strings & Input", learn: "freeCodeCamp Python Basics: Variables, Data Types & Strings", lab: "Build the Report Card Printer & Employee Profile Generator workshops", deliverable: "Save a working Python CLI profile script in Termux", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 4, phase: 1, week: 1, pillar: "Linux & CLI", title: "Files, Permissions & Pipes", learn: "MIT Missing Semester 2026 Lecture 2: Command-line Environment", lab: "OverTheWire Bandit Levels 4–8 (find, grep, sort, uniq)", deliverable: "Document pipe chaining (|), chmod, and grep flags with examples", url: "https://overthewire.org/wargames/bandit/" },
+          { day: 5, phase: 1, week: 1, pillar: "Coding & Dev", title: "Python Conditionals & Functions", learn: "freeCodeCamp Python: Numbers, Booleans, Conditionals & Scope", lab: "Complete Bill Splitter & Movie Ticket Calculator + Caesar Cipher", deliverable: "Run your own Caesar Cipher encoder/decoder in Termux", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 6, phase: 1, week: 1, pillar: "Defense & Systems", title: "Inside Computers, VMs & Cloud", learn: "TryHackMe Pre Security Sec. 2: Computer Fundamentals", lab: "Complete Client-Server, Virtualisation & Cloud Fundamentals rooms", deliverable: "Sketch how your Tab A11+ connects to cloud attack boxes & APIs", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 7, phase: 1, week: 1, pillar: "Coding & Dev", title: "Week 1 Review & Git Push", learn: "MIT Missing Semester 2026 Lecture 5: Version Control & Git", lab: "Push Week 1 Python scripts & Linux notes to your GitHub repo", deliverable: "Live GitHub repo with your first 3 commits and a README", url: "https://missing.csail.mit.edu/2026/" },
+
+          { day: 8, phase: 1, week: 2, pillar: "Linux & CLI", title: "Operating Systems & Linux CLI", learn: "TryHackMe Pre Security Sec. 3: Linux & Windows CLI Basics", lab: "Complete OS Basics + Operating System Security rooms", deliverable: "Compare Linux vs. Windows file trees and privilege models", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 9, phase: 1, week: 2, pillar: "Linux & CLI", title: "Encoding, Decoding & Base64", learn: "TryHackMe Pre Security Sec. 4: Data Representation & Encoding", lab: "OverTheWire Bandit Levels 9–12 (strings, base64, rot13, hex)", deliverable: "Create a quick encoding reference table (ASCII, Hex, Base64)", url: "https://overthewire.org/wargames/bandit/" },
+          { day: 10, phase: 1, week: 2, pillar: "Coding & Dev", title: "Python Loops, Lists & Sequences", learn: "freeCodeCamp Python: Loops and Sequences (31 steps)", lab: "Write a Python script that parses a text log file line by line", deliverable: "Working log-line counter script committed to GitHub", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 11, phase: 1, week: 2, pillar: "Networking & Web", title: "Networking Fundamentals & LANs", learn: "TryHackMe Network Fundamentals: What is Networking? & Intro to LAN", lab: "Complete both rooms + check local IP/routes on your Tab A11+", deliverable: "Diagram IP, MAC, Subnet, and Gateway in your Obsidian vault", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 12, phase: 1, week: 2, pillar: "Networking & Web", title: "OSI Model, Packets & Frames", learn: "TryHackMe: OSI Model, Packets & Frames, Extending Your Network", lab: "Trace the 7 layers of an HTTPS request from browser to server", deliverable: "1-page OSI & TCP/IP cheat sheet with common ports (22, 53, 80, 443)", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 13, phase: 1, week: 2, pillar: "Coding & Dev", title: "Python Dictionaries, Sets & Errors", learn: "freeCodeCamp Python: Dictionaries, Sets & Error Handling", lab: "Build a CLI port-lookup dictionary tool with try/except handling", deliverable: "Script that maps common port numbers to services & security notes", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 14, phase: 1, week: 2, pillar: "Linux & CLI", title: "Week 2 Challenge: Bandit Marathon", learn: "Review SSH keys, compression (gzip/bzip2/tar), and networking", lab: "OverTheWire Bandit Levels 13–17 (SSH private keys & local ports)", deliverable: "Writeup of Levels 13–17 pushed to your GitHub learning repo", url: "https://overthewire.org/wargames/bandit/" },
+
+          { day: 15, phase: 1, week: 3, pillar: "Coding & Dev", title: "CS50x: How Programs Think", learn: "Harvard CS50x (2026) on freeCodeCamp: Computational Thinking & C", lab: "Watch first 45m of CS50x & trace binary, memory, and compilation", deliverable: "Notes on stack vs. heap and why memory bugs cause security flaws", url: "https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/" },
+          { day: 16, phase: 1, week: 3, pillar: "Coding & Dev", title: "Python Classes & Object-Oriented Dev", learn: "freeCodeCamp Python: Classes and Objects (first half)", lab: "Model a Target/Host class in Python storing IP, ports, and notes", deliverable: "Reusable Python Host class saved in your dev-tools folder", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 17, phase: 1, week: 3, pillar: "Networking & Web", title: "DNS & HTTP Under the Hood", learn: "TryHackMe How The Web Works: DNS in Detail & HTTP in Detail", lab: "Use curl -v in Termux to inspect live HTTP headers & status codes", deliverable: "Annotated curl -v output explaining Request vs. Response headers", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 18, phase: 1, week: 3, pillar: "Ethical Hacking", title: "Passive & Active Recon", learn: "TryHackMe Free Rooms: Passive Recon & Active Recon", lab: "Practice whois, dig/nslookup, and safe recon on authorized lab hosts", deliverable: "Personal 6-step Recon Checklist for legal lab targets", url: "https://tryhackme.com/free-rooms" },
+          { day: 19, phase: 1, week: 3, pillar: "Ethical Hacking", title: "Nmap & Network Scanning", learn: "TryHackMe Free Room: Nmap & Further Nmap", lab: "Run Nmap scans inside TryHackMe browser AttackBox", deliverable: "Nmap flag cheat sheet (-sV, -sC, -p-, -oN) with explanations", url: "https://tryhackme.com/free-rooms" },
+          { day: 20, phase: 1, week: 3, pillar: "Defense & Systems", title: "CIA Triad & Crypto Foundations", learn: "TryHackMe Pre Security: Attacks & Defenses + Cryptography Concepts", lab: "Complete TryHackMe CyberChef: The Basics free room", deliverable: "Decode 5 chained CyberChef recipes & log your methodology", url: "https://tryhackme.com/free-rooms" },
+          { day: 21, phase: 1, week: 3, pillar: "Coding & Dev", title: "Phase 1 Milestone: Python CLI Toolkit", learn: "MIT Missing Semester 2026 Lecture 4: Debugging & Profiling", lab: "Combine your encoder, port lookup, and HTTP header checker into 1 CLI", deliverable: "Tagged v1.0 release of your Python Utility CLI on GitHub", url: "https://missing.csail.mit.edu/2026/" },
+
+          // PHASE 2 (DAYS 22-42)
+          { day: 22, phase: 2, week: 4, pillar: "Coding & Dev", title: "HTML Foundations & Semantic DOM", learn: "The Odin Project (freeCodeCamp Remix): HTML Foundations", lab: "Build the Recipe Page project with semantic tags, lists, and forms", deliverable: "Clean semantic HTML page pushed to GitHub", url: "https://www.freecodecamp.org/learn/the-odin-project" },
+          { day: 23, phase: 2, week: 4, pillar: "Networking & Web", title: "How Websites Work & DOM Inspection", learn: "TryHackMe Pre Security: How Websites Work & Putting It All Together", lab: "Inspect forms, hidden inputs, and cookies using Chrome DevTools", deliverable: "Notes on client-side vs. server-side trust (why attackers inspect DOM)", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 24, phase: 2, week: 4, pillar: "Coding & Dev", title: "CSS Box Model & Specificity", learn: "The Odin Project Remix: CSS Foundations & Box Model", lab: "Style your HTML project with clean typography, spacing, and borders", deliverable: "Styled static page previewed cleanly on Tab A11+ and S26 Ultra", url: "https://www.freecodecamp.org/learn/the-odin-project" },
+          { day: 25, phase: 2, week: 4, pillar: "Coding & Dev", title: "Responsive Flexbox Layouts", learn: "The Odin Project Remix: Block/Inline & Introduction to Flexbox", lab: "Build a responsive 3-card landing layout that stacks on mobile", deliverable: "Responsive Flexbox landing page committed to GitHub", url: "https://www.freecodecamp.org/learn/the-odin-project" },
+          { day: 26, phase: 2, week: 4, pillar: "Coding & Dev", title: "JavaScript Variables, Types & Logic", learn: "The Odin Project Remix: JS Variables, Operators & Conditionals", lab: "Build interactive form validation in vanilla JavaScript", deliverable: "Working JS validation script tested in browser console", url: "https://www.freecodecamp.org/learn/the-odin-project" },
+          { day: 27, phase: 2, week: 4, pillar: "Coding & Dev", title: "JavaScript Functions, Arrays & Loops", learn: "The Odin Project Remix: Function Basics, Arrays & Loops", lab: "Build a Rock-Paper-Scissors or dynamic task filter in JS", deliverable: "Interactive JS mini-app pushed to GitHub Pages", url: "https://www.theodinproject.com/" },
+          { day: 28, phase: 2, week: 4, pillar: "Networking & Web", title: "Week 4 Review: Web Application Basics", learn: "TryHackMe Free Room: Web Application Basics (120m split)", lab: "Trace URLs, cookies, sessions, and API calls in the TryHackMe lab", deliverable: "Summary of how browser state (cookies/JWTs) authenticates users", url: "https://tryhackme.com/free-rooms" },
+
+          { day: 29, phase: 2, week: 5, pillar: "Coding & Dev", title: "SQL & Relational Databases", learn: "TryHackMe Pre Security Sec. 4: Database SQL Basics + CS50x SQL", lab: "Practice SELECT, INSERT, UPDATE, WHERE, and JOIN in SQLite (Termux)", deliverable: "Create a local SQLite database with 2 linked tables & 5 queries", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 30, phase: 2, week: 5, pillar: "Coding & Dev", title: "Python + SQLite Integration", learn: "freeCodeCamp Python: OOP & Data Persistence", lab: "Write a Python script using parameterized SQL queries (? placeholders)", deliverable: "Notes on why parameterized queries stop SQL Injection cold", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 31, phase: 2, week: 5, pillar: "Networking & Web", title: "REST APIs & JSON Payloads", learn: "Inspect REST methods (GET, POST, PUT, DELETE) and JSON structure", lab: "Use Python requests or curl in Termux to query a public JSON API", deliverable: "Python script that fetches, filters, and formats JSON API data", url: "https://www.theodinproject.com/" },
+          { day: 32, phase: 2, week: 5, pillar: "Coding & Dev", title: "Build a Local Python Web Server", learn: "Python http.server / Flask basics for backend understanding", lab: "Serve a local HTML + JSON endpoint on localhost in Termux", deliverable: "Working local web server with 2 routes (HTML page + JSON API)", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 33, phase: 2, week: 5, pillar: "Coding & Dev", title: "Authentication & Hashing Basics", learn: "Password hashing (salting, bcrypt/argon2) vs. encryption", lab: "Write a Python demo comparing plaintext vs. salted hash verification", deliverable: "Auth security notes: sessions, cookies (HttpOnly/Secure), and hashes", url: "https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/" },
+          { day: 34, phase: 2, week: 5, pillar: "Coding & Dev", title: "MIT Missing Semester: Packaging & Quality", learn: "MIT Missing Semester 2026 Lectures 6 & 9: Packaging & Code Quality", lab: "Add linting, clear folder structure, and a requirements file to your repo", deliverable: "Cleanly packaged Python project with README & usage instructions", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 35, phase: 2, week: 5, pillar: "Coding & Dev", title: "Week 5 Review: Data Structures & Algorithms", learn: "freeCodeCamp Python: Linear Data Structures & Recursion", lab: "Solve 3 algorithmic exercises (stacks, queues, binary search)", deliverable: "Document Big-O time complexity for list vs. dict lookups", url: "https://www.freecodecamp.org/learn/python-v9" },
+
+          { day: 36, phase: 2, week: 6, pillar: "Ethical Hacking", title: "Custom Security Tooling with Python", learn: "TryHackMe Free Rooms: Python Basics & Custom Tooling with Python", lab: "Write a Python banner-grabber or web directory status checker for labs", deliverable: "Working Python recon helper script (strictly for lab targets)", url: "https://tryhackme.com/free-rooms" },
+          { day: 37, phase: 2, week: 6, pillar: "Linux & CLI", title: "Bash Scripting & Automation", learn: "Bash loops, conditionals, arguments ($1), and exit codes", lab: "Write a Bash script in Termux to automate daily Git backups & log checks", deliverable: "Executable .sh utility script with chmod +x", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 38, phase: 2, week: 6, pillar: "Coding & Dev", title: "Agentic Coding & Safe Code Review", learn: "MIT Missing Semester 2026 Lecture 7: Agentic Coding", lab: "Audit an AI-generated code snippet for bugs and security flaws", deliverable: "5-point checklist for reviewing generated code before shipping", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 39, phase: 2, week: 6, pillar: "Networking & Web", title: "Network Services & Protocols Deep Dive", learn: "TryHackMe Free Rooms: Network Services & Network Services 2", lab: "Analyze SMB, Telnet, FTP, SMTP, and MySQL misconfigurations in lab", deliverable: "Protocol cheatsheet mapping service -> default port -> common risk", url: "https://tryhackme.com/free-rooms" },
+          { day: 40, phase: 2, week: 6, pillar: "Coding & Dev", title: "Build a Portfolio Web App (Part 1)", learn: "The Odin Project: Planning UI, state, and modular JavaScript", lab: "Build the HTML/CSS/JS frontend for a personal security notes or tool app", deliverable: "Functional frontend skeleton pushed to a new GitHub repo", url: "https://www.theodinproject.com/" },
+          { day: 41, phase: 2, week: 6, pillar: "Coding & Dev", title: "Build a Portfolio Web App (Part 2)", learn: "Client-side storage, input sanitization, and avoiding XSS in your own code", lab: "Add safe DOM rendering (textContent vs. innerHTML) and polish UI", deliverable: "Live deployed web app on GitHub Pages", url: "https://www.theodinproject.com/" },
+          { day: 42, phase: 2, week: 6, pillar: "Coding & Dev", title: "Phase 2 Milestone: Code-to-Security Bridge", learn: "Review how everything you built (HTML, JS, SQL, HTTP) can be attacked", lab: "Threat-model your own portfolio app: list 5 ways someone could break it", deliverable: "1-page Threat Model document saved in Obsidian & GitHub", url: "https://www.theodinproject.com/" },
+
+          // PHASE 3 (DAYS 43-63)
+          { day: 43, phase: 3, week: 7, pillar: "Ethical Hacking", title: "Intercepting Proxies: Burp & mitmweb", learn: "TryHackMe Free Room: Burp Suite: Repeater", lab: "Launch mitmweb on Tab A11+ and proxy test traffic from spare iPhone 15", deliverable: "Screenshot/log of an intercepted & modified HTTP request in lab", url: "https://tryhackme.com/free-rooms" },
+          { day: 44, phase: 3, week: 7, pillar: "Ethical Hacking", title: "SQL Injection Fundamentals", learn: "PortSwigger Web Security Academy: SQL Injection theory", lab: "Solve first 2 Apprentice SQLi labs (WHERE clause & login bypass)", deliverable: "Writeup explaining payload syntax and the parameterized fix", url: "https://portswigger.net/web-security" },
+          { day: 45, phase: 3, week: 7, pillar: "Ethical Hacking", title: "UNION-Based SQL Injection", learn: "PortSwigger Academy: UNION attacks & determining column counts", lab: "Solve 2 PortSwigger UNION SQLi labs extracting hidden table data", deliverable: "Step-by-step SQLi enumeration workflow in Obsidian", url: "https://portswigger.net/web-security" },
+          { day: 46, phase: 3, week: 7, pillar: "Ethical Hacking", title: "Authentication Vulnerabilities", learn: "PortSwigger Academy: Password-based login & brute-force flaws", lab: "Solve 2 Authentication labs (username enumeration & broken brute-force)", deliverable: "Checklist of 6 developer defenses for secure login flows", url: "https://portswigger.net/web-security" },
+          { day: 47, phase: 3, week: 7, pillar: "Ethical Hacking", title: "Access Control & IDOR", learn: "PortSwigger Academy: Access Control & horizontal/vertical escalation", lab: "Solve 2 Access Control / IDOR labs modifying user IDs in requests", deliverable: "Writeup explaining why server-side ownership checks are mandatory", url: "https://portswigger.net/web-security" },
+          { day: 48, phase: 3, week: 7, pillar: "Ethical Hacking", title: "Path Traversal & File Inclusion", learn: "PortSwigger Academy: Directory / Path Traversal", lab: "Solve 2 Path Traversal labs reading /etc/passwd on lab targets", deliverable: "Notes on canonicalization and allow-list file validation", url: "https://portswigger.net/web-security" },
+          { day: 49, phase: 3, week: 7, pillar: "Ethical Hacking", title: "Week 7 Challenge: TryHackMe Simple CTF", learn: "Practice end-to-end enumeration -> foothold -> privilege escalation", lab: "Complete TryHackMe free room: Simple CTF (in browser)", deliverable: "Clean 1-page penetration test writeup with remediation steps", url: "https://tryhackme.com/free-rooms" },
+
+          { day: 50, phase: 3, week: 8, pillar: "Ethical Hacking", title: "Cross-Site Scripting (Reflected & Stored)", learn: "PortSwigger Academy: Cross-Site Scripting (XSS) fundamentals", lab: "Solve 2 Apprentice XSS labs (HTML context & stored XSS)", deliverable: "Explain CSP headers and output encoding in your notes", url: "https://portswigger.net/web-security" },
+          { day: 51, phase: 3, week: 8, pillar: "Ethical Hacking", title: "DOM-Based XSS & JS Sinks", learn: "PortSwigger Academy: DOM XSS (sources vs. sinks)", lab: "Solve 2 DOM XSS labs tracing document.location into innerHTML", deliverable: "List of dangerous JS sinks to avoid when coding your own apps", url: "https://portswigger.net/web-security" },
+          { day: 52, phase: 3, week: 8, pillar: "Ethical Hacking", title: "CSRF & Clickjacking", learn: "PortSwigger Academy: Cross-Site Request Forgery & SameSite cookies", lab: "Solve 1 CSRF lab & 1 Clickjacking lab", deliverable: "Notes on CSRF tokens, SameSite=Lax/Strict, and frame-ancestors", url: "https://portswigger.net/web-security" },
+          { day: 53, phase: 3, week: 8, pillar: "Ethical Hacking", title: "Business Logic Vulnerabilities", learn: "PortSwigger Academy: Flawed assumptions in checkout & workflows", lab: "Solve 2 Business Logic labs (excessive trust in client-side controls)", deliverable: "Checklist of logic bugs scanners miss but humans catch", url: "https://portswigger.net/web-security" },
+          { day: 54, phase: 3, week: 8, pillar: "Ethical Hacking", title: "API Security Testing", learn: "PortSwigger Academy: API Testing (documentation, mass assignment)", lab: "Solve 2 API Testing labs exploiting undocumented endpoints", deliverable: "API security audit checklist for REST/JSON backends", url: "https://portswigger.net/web-security" },
+          { day: 55, phase: 3, week: 8, pillar: "Ethical Hacking", title: "SSRF & NoSQL Injection", learn: "PortSwigger Academy: Server-Side Request Forgery & NoSQLi", lab: "Solve 1 SSRF lab + 1 NoSQL Injection lab", deliverable: "Compare SQLi vs. NoSQLi payloads and internal network protections", url: "https://portswigger.net/web-security" },
+          { day: 56, phase: 3, week: 8, pillar: "Ethical Hacking", title: "Week 8 Challenge: TryHackMe RootMe", learn: "Combine web enumeration, reverse shells, and Linux SUID priv-esc", lab: "Complete TryHackMe free room: RootMe", deliverable: "Full methodology writeup (Recon -> Web Shell -> Root)", url: "https://tryhackme.com/free-rooms" },
+
+          { day: 57, phase: 3, week: 9, pillar: "Ethical Hacking", title: "Web LLM & MCP Server Security", learn: "PortSwigger Academy: Web LLM Attacks & MCP Server Vulnerabilities", lab: "Solve 2 Web LLM Attacks labs (excessive agency / indirect injection)", deliverable: "Notes on securing AI agents, tool boundaries, and prompt untrusted input", url: "https://portswigger.net/web-security" },
+          { day: 58, phase: 3, week: 9, pillar: "Ethical Hacking", title: "OSINT & Threat Intelligence", learn: "TryHackMe Free Rooms: OhSINT & Intro to Cyber Threat Intel", lab: "Complete OhSINT using metadata, geolocation, and public search", deliverable: "OSINT methodology & personal privacy hygiene checklist", url: "https://tryhackme.com/free-rooms" },
+          { day: 59, phase: 3, week: 9, pillar: "Ethical Hacking", title: "Metasploit & Exploitation Frameworks", learn: "TryHackMe Free Room: Metasploit: Introduction", lab: "Explore modules, payloads, and sessions inside TryHackMe lab", deliverable: "Notes on when to use manual exploits vs. frameworks", url: "https://tryhackme.com/free-rooms" },
+          { day: 60, phase: 3, week: 9, pillar: "Ethical Hacking", title: "Guided Boot-to-Root: Vulnversity", learn: "Web upload bypasses + systemctl Linux privilege escalation", lab: "Complete TryHackMe free room: Vulnversity", deliverable: "Structured pentest report (Executive Summary + Technical Findings)", url: "https://tryhackme.com/free-rooms" },
+          { day: 61, phase: 3, week: 9, pillar: "Ethical Hacking", title: "Windows Exploitation Basics: Blue", learn: "TryHackMe Free Room: Blue (EternalBlue / Windows post-exploitation)", lab: "Complete TryHackMe Blue room in browser AttackBox", deliverable: "Compare Windows vs. Linux privilege escalation paths", url: "https://tryhackme.com/free-rooms" },
+          { day: 62, phase: 3, week: 9, pillar: "Ethical Hacking", title: "picoCTF Multi-Category Sprint", learn: "Apply Web, Crypto, and General Skills under CTF conditions", lab: "Solve 5 beginner/intermediate challenges on picoCTF", deliverable: "Log all 5 flags and the exact tool/command that solved each", url: "https://picoctf.org/" },
+          { day: 63, phase: 3, week: 9, pillar: "Ethical Hacking", title: "Phase 3 Milestone: Bug Bounty Readiness", learn: "Read 3 public disclosed reports to see real-world impact & writing style", lab: "Polish your 3 best lab writeups into portfolio-grade Markdown", deliverable: "Published /writeups folder on GitHub with 3 clean reports", url: "https://portswigger.net/web-security" },
+
+          // PHASE 4 (DAYS 64-84)
+          { day: 64, phase: 4, week: 10, pillar: "Defense & Systems", title: "pwn.college Dojo Kickoff", learn: "pwn.college Start Here: Browser Terminal, VS Code & Desktop", lab: "Complete Start Here & first module of Linux Luminarium", deliverable: "Submit your first pwn.college flags directly in browser", url: "https://pwn.college" },
+          { day: 65, phase: 4, week: 10, pillar: "Linux & CLI", title: "Linux Processes, Signals & Jobs", learn: "TryHackMe Free Room: Linux Process Analysis", lab: "Complete pwn.college Linux Luminarium: Processes & Piping", deliverable: "Cheat sheet for ps, top, ss, lsof, kill, and /proc inspection", url: "https://tryhackme.com/free-rooms" },
+          { day: 66, phase: 4, week: 10, pillar: "Defense & Systems", title: "Linux Users, SUID & File Internals", learn: "pwn.college Linux Luminarium: Permissions & Comprehension", lab: "Solve 4 Linux Luminarium challenges on SUID and globbing", deliverable: "Notes on why SUID binaries are top privilege-escalation targets", url: "https://pwn.college" },
+          { day: 67, phase: 4, week: 10, pillar: "Defense & Systems", title: "Computing 101: Assembly & Memory", learn: "pwn.college Computing 101: How CPUs execute instructions", lab: "Solve first 3 Assembly Crash Course challenges in pwn.college", deliverable: "Diagram CPU registers, instruction pointer, and stack frames", url: "https://pwn.college" },
+          { day: 68, phase: 4, week: 10, pillar: "Defense & Systems", title: "Debugging Binaries & Reverse Engineering", learn: "Using GDB / objdump concepts inside pwn.college browser VS Code", lab: "Complete 2 Computing 101 debugging/memory challenges", deliverable: "Notes on reading disassembly to spot hardcoded checks", url: "https://pwn.college" },
+          { day: 69, phase: 4, week: 10, pillar: "Coding & Dev", title: "Python Algorithms & Graphs", learn: "freeCodeCamp Python: Algorithms, Graphs & Trees", lab: "Complete 25 steps on search/traversal algorithms", deliverable: "Working BFS/DFS Python script committed to GitHub", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 70, phase: 4, week: 10, pillar: "Defense & Systems", title: "Week 10 Review: OverTheWire Bandit Finish", learn: "Review Git over SSH, cronjobs, and setuid binaries", lab: "Push through OverTheWire Bandit Levels 18–24", deliverable: "Complete Bandit notes archive in Obsidian", url: "https://overthewire.org/wargames/bandit/" },
+
+          { day: 71, phase: 4, week: 11, pillar: "Defense & Systems", title: "Security+ Core: Threats & Architecture", learn: "Professor Messer SY0-701 Security+ Free Videos (Sec 1 & 2)", lab: "Watch 3–4 focused videos on Zero Trust, IAM, and threat actors", deliverable: "1-page Architecture & IAM study sheet", url: "https://www.professormesser.com/category/security-plus/" },
+          { day: 72, phase: 4, week: 11, pillar: "Defense & Systems", title: "Phishing & Email Forensics", learn: "TryHackMe Free Room: ParrotPost: Phishing Analysis", lab: "Inspect email headers (SPF, DKIM, DMARC) and suspicious links", deliverable: "Phishing triage checklist for SOC analysts", url: "https://tryhackme.com/free-rooms" },
+          { day: 73, phase: 4, week: 11, pillar: "Defense & Systems", title: "Blue Team Forensics & Log Triage", learn: "CyberDefenders: Free Blue Team / Log Analysis lab", lab: "Investigate an incident scenario (network/endpoint logs) on CyberDefenders", deliverable: "Incident timeline documenting Indicators of Compromise (IoCs)", url: "https://cyberdefenders.org/" },
+          { day: 74, phase: 4, week: 11, pillar: "Defense & Systems", title: "Threat Hunting & Antivirus Basics", learn: "TryHackMe Free Rooms: Introduction to Antivirus & Threat Hunting: Foothold", lab: "Trace attacker persistence mechanisms in the Foothold lab", deliverable: "Notes on detecting persistence (cron, services, startup keys)", url: "https://tryhackme.com/free-rooms" },
+          { day: 75, phase: 4, week: 11, pillar: "Ethical Hacking", title: "Active Directory Fundamentals", learn: "TryHackMe Free Rooms: Intro to AD Authentication & AD Basics: Enumeration", lab: "Map domains, Kerberos tickets, and LDAP enumeration in lab", deliverable: "Active Directory vocabulary & attack-path cheat sheet", url: "https://tryhackme.com/free-rooms" },
+          { day: 76, phase: 4, week: 11, pillar: "Defense & Systems", title: "Monitoring & Defending Active Directory", learn: "TryHackMe Free Room: Monitoring Active Directory", lab: "Identify suspicious Kerberos/login events in Windows logs", deliverable: "List of top 5 Windows Event IDs every defender memorizes", url: "https://tryhackme.com/free-rooms" },
+          { day: 77, phase: 4, week: 11, pillar: "Defense & Systems", title: "Week 11 Review: Security+ Practice & Gaps", learn: "Professor Messer SY0-701 Study Group Replay (Pop Quiz questions)", lab: "Answer 15 practice questions and review every missed concept", deliverable: "Gap list of 3 topics to reinforce during Week 12", url: "https://www.professormesser.com/category/security-plus/" },
+
+          { day: 78, phase: 4, week: 12, pillar: "Coding & Dev", title: "Capstone Day 1: Design a Secure Full-Stack Tool", learn: "Plan a real utility (e.g., Security Header Auditor, Password/Hash Lab, or Mini Web App)", lab: "Write architecture spec, threat model, and repo structure", deliverable: "Capstone GitHub repo initialized with architecture README", url: "https://www.theodinproject.com/" },
+          { day: 79, phase: 4, week: 12, pillar: "Coding & Dev", title: "Capstone Day 2: Core Backend & CLI Build", learn: "Apply clean Python/JS modular code, error handling, and logging", lab: "Implement the core functionality and unit tests", deliverable: "Working core build passing manual & automated tests", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 80, phase: 4, week: 12, pillar: "Coding & Dev", title: "Capstone Day 3: Frontend & Usability Polish", learn: "Responsive UI, accessibility, and clear documentation", lab: "Connect UI or CLI output formatting and test on Tab A11+ & S26 Ultra", deliverable: "Feature-complete Capstone v1 pushed to GitHub", url: "https://www.theodinproject.com/" },
+          { day: 81, phase: 4, week: 12, pillar: "Ethical Hacking", title: "Capstone Day 4: Attack Your Own App", learn: "Apply PortSwigger & OWASP checks against your own code", lab: "Test inputs for XSS, injection, broken auth, and header leaks; patch every flaw", deliverable: "Security Audit & Remediation Log added to your Capstone repo", url: "https://portswigger.net/web-security" },
+          { day: 82, phase: 4, week: 12, pillar: "Ethical Hacking", title: "Final CTF Gauntlet", learn: "Combine recon, web hacking, Linux, and forensics", lab: "Complete TryHackMe Bounty Hacker or Mr Robot CTF + 3 picoCTF challenges", deliverable: "Final CTF writeup added to your public GitHub portfolio", url: "https://tryhackme.com/free-rooms" },
+          { day: 83, phase: 4, week: 12, pillar: "Coding & Dev", title: "GitHub Portfolio & Proof-of-Work Hub", learn: "MIT Missing Semester 2026 Lecture 8: Beyond the Code", lab: "Create a pinned GitHub Profile README showcasing your apps, tools, and writeups", deliverable: "Live, polished GitHub portfolio link ready to share with clients or recruiters", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 84, phase: 4, week: 12, pillar: "Defense & Systems", title: "Graduation Audit & Next 90-Day Track", learn: "Review all 5 pillars, confidence ratings, and favorite projects", lab: "Export your Markdown journal & pick your next specialization (AppSec, Full-Stack, or SOC)", deliverable: "Exported 12-Week Progress Archive + Phase 5 specialization plan", url: "https://pwn.college" },
+
+          // PHASE 5: DATA MINING & CRYPTO / BITCOIN MINING SECURITY (WEEK 13: DAYS 85-91)
+          { day: 85, phase: 5, week: 13, pillar: "Networking & Web", title: "Data Mining vs. Web Scraping & Legal Boundaries", learn: "EFF hiQ v. LinkedIn CFAA overview & CCPA guide: public access vs. unauthorized access, ToS, GDPR/CCPA & HIPAA rules", lab: "Compare 3 public open datasets (allowed) vs. gated/private APIs & note robots.txt, rate limits, and consent boundaries", deliverable: "1-page Legal & Ethics Checklist covering CFAA, ToS, GDPR/CCPA, and HIPAA red lines", url: "https://www.eff.org/cases/hiq-v-linkedin" },
+          { day: 86, phase: 5, week: 13, pillar: "Coding & Dev", title: "CSV & SQL Data Exploration in Termux", learn: "Kaggle Intro to SQL & SQLite official docs: SELECT, WHERE, GROUP BY, HAVING, and JOIN on tabular datasets", lab: "Load a small public CSV into SQLite via Python sqlite3 in Termux and run 5 aggregation queries", deliverable: "Reusable Termux CSV-to-SQLite exploration script & query summary", url: "https://www.kaggle.com/learn/intro-to-sql" },
+          { day: 87, phase: 5, week: 13, pillar: "Coding & Dev", title: "Python Data Analysis with pandas", learn: "freeCodeCamp Data Analysis with Python & pandas Getting Started tutorials: DataFrames, filtering, sorting & groupby", lab: "Read a CSV in pandas (or lightweight csv module on mobile) and compute summary statistics & category counts", deliverable: "Clean Python data-summary script committed to your GitHub repo", url: "https://www.freecodecamp.org/learn/data-analysis-with-python" },
+          { day: 88, phase: 5, week: 13, pillar: "Coding & Dev", title: "Pattern Discovery, Cleaning & Anomaly Basics", learn: "pandas tutorials & Kaggle Learn: handling missing values, duplicates, outliers, and spotting trends vs. noise", lab: "Clean a messy sample CSV (nulls, duplicates, bad formats) and flag simple statistical outliers or spikes", deliverable: "Documented data-cleaning pipeline & pattern-discovery notes in Obsidian", url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/" },
+          { day: 89, phase: 5, week: 13, pillar: "Coding & Dev", title: "Bitcoin & Proof-of-Work Mechanics (vs. Data Mining)", learn: "Bitcoin whitepaper & Learn Me A Bitcoin: nodes, blocks, SHA-256 hashing, difficulty & why PoW consensus is NOT data mining", lab: "Write a 15-line Python hashlib demo in Termux simulating a toy Proof-of-Work nonce search (educational only, low difficulty)", deliverable: "Side-by-side explainer: Data Mining (pattern discovery) vs. Crypto Mining (PoW ledger validation)", url: "https://learnmeabitcoin.com/beginners/" },
+          { day: 90, phase: 5, week: 13, pillar: "Defense & Systems", title: "Crypto Mining Legality, IRS Tax & Power Safety", learn: "IRS Digital Assets official guidance: property treatment, mining rewards as income, basis, W-2/Schedule C & Form 1099-DA", lab: "Draft a personal compliance & safety checklist (U.S. legality, recordkeeping, thermal limits, never running high-draw mining on unauthorized/restricted power)", deliverable: "1-page Crypto Mining Legal, Tax & Hardware Safety reference sheet (not legal/tax advice)", url: "https://www.irs.gov/filing/digital-assets" },
+          { day: 91, phase: 5, week: 13, pillar: "Defense & Systems", title: "Cryptojacking Detection & Defense (ATT&CK T1496)", learn: "MITRE ATT&CK T1496 Resource Hijacking: CPU spikes, obfuscated miner binaries, cron/daemon persistence & mining-pool egress", lab: "Practice Termux/Linux triage commands (top, ps aux, crontab -l, ss -tunp) to spot abnormal CPU usage and outbound pool connections", deliverable: "Cryptojacking Detection & Response Playbook added to your GitHub /writeups folder", url: "https://attack.mitre.org/techniques/T1496/" }
+        ]
+      },
+
+      // =========================================================================
+      // TRACK 2: HARDWARE & LAPTOP ENGINEERING (42 DAYS / 6 WEEKS)
+      // =========================================================================
+      hardware: {
+        id: "hardware",
+        name: "Hardware & Laptop Engineering",
+        shortName: "Hardware & Laptop",
+        subtitle: "6-week (42-day) roadmap to build, upgrade, troubleshoot, and program a laptop from memory — from motherboard parts to NAND logic gates, CPU design, BIOS/UEFI, and C.",
+        accent: "amber",
+        phases: [
+          { id: 1, name: "Phase 1: Laptop & PC Anatomy", weeks: "Weeks 1–2 (Days 1–14)", focus: "CompTIA A+ 220-1201, Motherboards, Power, Thermals & iFixit Teardowns", color: "amber" },
+          { id: 2, name: "Phase 2: Silicon to CPU", weeks: "Weeks 3–4 (Days 15–28)", focus: "Nand2Tetris: Logic Gates, ALU, RAM, Machine Code, CPU & Assembler", color: "emerald" },
+          { id: 3, name: "Phase 3: Firmware & Low-Level Code", weeks: "Weeks 5–6 (Days 29–42)", focus: "UEFI/BIOS, Linux Kernel & Drivers, C Programming & Custom Build Spec", color: "violet" }
+        ],
+        pillars: ["PC & Laptop Anatomy", "Power & Thermals", "Digital Logic & CPU", "Firmware & OS Boot", "Low-Level Coding"],
+        days: [
+          // PHASE 1: LAPTOP & PC ANATOMY (DAYS 1-14)
+          { day: 1, phase: 1, week: 1, pillar: "PC & Laptop Anatomy", title: "Inside a Laptop: Full System Map", learn: "Professor Messer A+ 220-1201: Laptop Hardware (16:42)", lab: "Study a modular laptop teardown on iFixit (e.g., ThinkPad T480) and label every subsystem", deliverable: "Hand-drawn or Obsidian block diagram of all 10 major laptop subsystems from memory", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 2, phase: 1, week: 1, pillar: "PC & Laptop Anatomy", title: "Motherboards, Chipsets & Buses", learn: "Professor Messer A+ 220-1201: Motherboard Connections & Form Factors", lab: "Trace PCIe lanes, SATA/M.2 slots, eDP ribbon headers, and USB-C controllers on a board photo", deliverable: "Motherboard connector cheat sheet (M.2 Key M vs. Key E, eDP, DC-in, fan headers)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 3, phase: 1, week: 1, pillar: "PC & Laptop Anatomy", title: "CPU Architecture: x86-64 vs. ARM", learn: "Professor Messer A+ 220-1201: CPU Features (cores, threads, cache, 64-bit, ARM)", lab: "Compare an Intel/AMD laptop SoC vs. Snapdragon/Apple Silicon ARM layout & thermal envelope", deliverable: "1-page CPU spec decoder (clock speed, IPC, L1/L2/L3 cache, TDP, virtualization)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 4, phase: 1, week: 1, pillar: "PC & Laptop Anatomy", title: "Memory (RAM): SO-DIMM, Dual Channel & ECC", learn: "DDR4 vs. DDR5 SO-DIMM vs. soldered LPDDR5X, speeds, timings & dual-channel interleaving", lab: "Audit memory specs of 3 real laptops and verify max supported RAM & slot count", deliverable: "Memory upgrade checklist (matching voltage, speed, rank, and ESD safety)", url: "https://www.ifixit.com/" },
+          { day: 5, phase: 1, week: 1, pillar: "PC & Laptop Anatomy", title: "Storage: NVMe PCIe, SATA & S.M.A.R.T.", learn: "Professor Messer A+ 220-1201: Storage Drives, RAID & S.M.A.R.T. Analysis", lab: "Compare M.2 2280 vs. 2242 (WWAN slot), NVMe Gen3/Gen4 lanes, and NAND flash wear", deliverable: "Storage health & upgrade guide (how to clone an OS drive and read S.M.A.R.T. stats)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 6, phase: 1, week: 1, pillar: "Power & Thermals", title: "Laptop Power Rails, Batteries & USB-C PD", learn: "Lithium-ion cells (Wh vs. mAh), VRMs (Voltage Regulator Modules), and USB-C Power Delivery negotiation", lab: "Read a laptop battery replacement guide on iFixit — note internal battery disconnect first rule", deliverable: "Power safety & sizing guide (calculating wattage, USB-C PD profiles, and ESD grounding)", url: "https://www.ifixit.com/" },
+          { day: 7, phase: 1, week: 1, pillar: "Power & Thermals", title: "Week 1 Drill: Cooling, Paste & Memory Recall", learn: "Heat pipes, vapor chambers, thermal paste vs. PTM7950 pads, fan curves & thermal throttling", lab: "Close all tabs and sketch a complete laptop interior from memory, then grade against iFixit", deliverable: "Graded memory diagram + list of 5 cooling upgrades/maintenance steps", url: "https://www.ifixit.com/" },
+
+          { day: 8, phase: 1, week: 2, pillar: "PC & Laptop Anatomy", title: "Displays: IPS, OLED, eDP Cables & Hinges", learn: "Professor Messer A+ 220-1201: Troubleshooting Display Issues (18:52)", lab: "Walk through an iFixit laptop LCD panel replacement (30-pin vs. 40-pin eDP, backlight fuse risk)", deliverable: "Display spec & swap checklist (nits, sRGB%, eDP pinout, disconnect battery before unplugging)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 9, phase: 1, week: 2, pillar: "PC & Laptop Anatomy", title: "Wireless, Antennas, Ports & Adapters", learn: "Professor Messer A+ 220-1201: Adapters/Converters & Mobile Networks", lab: "Inspect M.2 2230 Wi-Fi cards (e.g., AX210), Main/Aux U.FL antenna snaps, and Thunderbolt 4 / USB4", deliverable: "Port & wireless matrix (USB4 vs. TB4 bandwidth, Wi-Fi 6E/7, Bluetooth, HDMI vs. DP Alt Mode)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 10, phase: 1, week: 2, pillar: "PC & Laptop Anatomy", title: "Keyboards, Trackpads & Chassis Mechanics", learn: "Ribbon/ZIF connectors, backlit keyboard matrices, glass trackpads, standoffs & screw mapping", lab: "Review an iFixit keyboard + palmrest replacement guide; note ZIF latch direction & screw lengths", deliverable: "Teardown discipline protocol (magnetic screw map, pry tools, ZIF cable handling)", url: "https://www.ifixit.com/" },
+          { day: 11, phase: 1, week: 2, pillar: "Power & Thermals", title: "POST, Beep Codes & No-Boot Triage", learn: "Professor Messer A+ 220-1201: Troubleshooting Hardware, POST, No Power & Overheating", lab: "Walk through 5 real fault trees: no power, fans spin/black screen, boot loop, BSOD, overheating", deliverable: "1-page Hardware Diagnostic Flowchart (from wall outlet -> CMOS reset -> single RAM stick)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 12, phase: 1, week: 2, pillar: "PC & Laptop Anatomy", title: "Mobile & Tablet Hardware vs. Laptops", learn: "Professor Messer A+ 220-1201: Troubleshooting Mobile Devices (17:52)", lab: "Compare how your Galaxy Tab A11+ / S26 Ultra SoC packaging differs from a modular laptop", deliverable: "Comparison notes: repairability, thermals, and expansion (modular laptop vs. tablet/mini PC)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 13, phase: 1, week: 2, pillar: "PC & Laptop Anatomy", title: "Virtual Full Laptop Build-from-Scratch", learn: "Component compatibility verification (chassis, board, CPU/cooling, RAM, NVMe, Wi-Fi, screen, battery)", lab: "Spec a complete custom modular laptop & desktop PC bill of materials with zero bottlenecks", deliverable: "Complete Bill of Materials (BOM) with compatibility checks in Obsidian", url: "https://www.ifixit.com/" },
+          { day: 14, phase: 1, week: 2, pillar: "Power & Thermals", title: "Phase 1 Milestone: Full Assembly from Memory", learn: "Professor Messer A+ 220-1201 Study Group Q&A Replay", lab: "Write out the exact 15-step teardown & reassembly sequence of a laptop from memory + answer 10 A+ questions", deliverable: "Verified 15-step Laptop Build & Upgrade SOP saved in your vault", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+
+          // PHASE 2: SILICON TO CPU — NAND2TETRIS (DAYS 15-28)
+          { day: 15, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Transistors to Logic Gates (Nand2Tetris)", learn: "Nand2Tetris Module 1: Boolean Functions & Elementary Logic Gates", lab: "Build Not, And, Or, and Xor gates purely from Nand gates in HDL", deliverable: "Working HDL chip definitions for Not, And, Or, Xor passing tests", url: "https://www.nand2tetris.org/" },
+          { day: 16, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Multiplexers & Multi-Bit Buses", learn: "Nand2Tetris: Mux, DMux, and 16-bit bus routing", lab: "Implement Mux, DMux, and 16-bit versions (And16, Mux16) in HDL", deliverable: "Notes on how data buses route 16/64 bits in parallel inside a CPU", url: "https://www.nand2tetris.org/" },
+          { day: 17, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Binary Numbers & Two's Complement", learn: "Nand2Tetris Module 2: Boolean Arithmetic (HalfAdder, FullAdder, Add16)", lab: "Build HalfAdder, FullAdder, and 16-bit Adder chips in HDL", deliverable: "Explain binary overflow and two's complement negative numbers with examples", url: "https://www.nand2tetris.org/" },
+          { day: 18, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Build Your Own ALU (Arithmetic Logic Unit)", learn: "Nand2Tetris Module 2: How a CPU computes math and logic flags", lab: "Implement the Hack ALU chip with zero (zr) and negative (ng) status flags", deliverable: "Passing ALU.hdl + diagram of how control bits switch operations", url: "https://www.nand2tetris.org/" },
+          { day: 19, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Time, Clocks & Flip-Flops (Memory)", learn: "Nand2Tetris Module 3: Sequential Logic, Clock Cycles & 1-Bit Registers", lab: "Build Bit and 16-bit Register chips using DFF (Data Flip-Flop)", deliverable: "Notes on why computers need a clock crystal (GHz) to store state", url: "https://www.nand2tetris.org/" },
+          { day: 20, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Build RAM & the Program Counter", learn: "Nand2Tetris Module 3: Scaling registers into RAM8, RAM64, RAM16K & PC", lab: "Assemble RAM hierarchy and the Program Counter (PC) chip", deliverable: "Diagram showing how memory addresses select exact RAM banks", url: "https://www.nand2tetris.org/" },
+          { day: 21, phase: 2, week: 3, pillar: "Digital Logic & CPU", title: "Week 3 Review: Hardware-Software Boundary", learn: "Review how gates -> ALU -> Registers -> RAM form the physical machine", lab: "Test all Phase 2 chips and summarize the Von Neumann architecture", deliverable: "1-page Von Neumann Architecture summary in Obsidian", url: "https://www.nand2tetris.org/" },
+
+          { day: 22, phase: 2, week: 4, pillar: "Digital Logic & CPU", title: "Machine Language & Instruction Sets", learn: "Nand2Tetris Module 4: Binary opcodes, registers, and Hack Assembly", lab: "Write a simple multiplication loop (Mult.asm) in Hack Assembly", deliverable: "Working Mult.asm program verified in the CPU Emulator", url: "https://www.nand2tetris.org/" },
+          { day: 23, phase: 2, week: 4, pillar: "Digital Logic & CPU", title: "Memory-Mapped I/O (Screen & Keyboard)", learn: "Nand2Tetris Module 4: How software talks to physical pixels & keys", lab: "Write Fill.asm to blacken/clear the screen buffer when a key is pressed", deliverable: "Notes explaining memory-mapped I/O (how GPUs & keyboards talk to CPUs)", url: "https://www.nand2tetris.org/" },
+          { day: 24, phase: 2, week: 4, pillar: "Digital Logic & CPU", title: "Build the Complete CPU Chip", learn: "Nand2Tetris Module 5: Fetch-Decode-Execute cycle", lab: "Wire the ALU, A/D registers, PC, and instruction decoder into CPU.hdl", deliverable: "Passing CPU.hdl — you literally designed a working processor!", url: "https://www.nand2tetris.org/" },
+          { day: 25, phase: 2, week: 4, pillar: "Digital Logic & CPU", title: "Build the Complete Computer System", learn: "Nand2Tetris Module 5: Connecting ROM32K, CPU, RAM, Screen & Keyboard", lab: "Implement Memory.hdl and Computer.hdl and boot your first program on it", deliverable: "Screenshot/log of your custom-built computer executing assembly code", url: "https://www.nand2tetris.org/" },
+          { day: 26, phase: 2, week: 4, pillar: "Low-Level Coding", title: "Write an Assembler in Python (Part 1)", learn: "Nand2Tetris Module 6: Parsing assembly text into binary machine code", lab: "Write the Parser & Code translation modules in Python (Termux)", deliverable: "Python script converting basic assembly instructions into 16-bit binary", url: "https://www.nand2tetris.org/" },
+          { day: 27, phase: 2, week: 4, pillar: "Low-Level Coding", title: "Write an Assembler in Python (Part 2)", learn: "Symbol tables, jump labels, and variable allocation", lab: "Finish 2-pass Python Assembler and assemble a real .asm file to .hack", deliverable: "Working Python Assembler pushed to your GitHub repo", url: "https://www.nand2tetris.org/" },
+          { day: 28, phase: 2, week: 4, pillar: "Digital Logic & CPU", title: "Phase 2 Milestone: From Sand to Code", learn: "Trace a single line of Python/C all the way down to logic gates", lab: "Write a 1-page visual explainer of the full computing stack", deliverable: "Full-Stack Hardware-to-Software map saved in Obsidian & GitHub", url: "https://www.nand2tetris.org/" },
+
+          // PHASE 3: FIRMWARE, OS INTERNALS & LOW-LEVEL PROGRAMMING (DAYS 29-42)
+          { day: 29, phase: 3, week: 5, pillar: "Firmware & OS Boot", title: "BIOS, UEFI, Secure Boot & EC Firmware", learn: "How a laptop powers on: Embedded Controller -> UEFI -> GPT -> Bootloader", lab: "Study UEFI settings, Secure Boot keys, TPM 2.0, and safe BIOS/Thunderbolt flashing rules", deliverable: "Safe Firmware & BIOS Configuration Checklist (including brick-prevention rules)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 30, phase: 3, week: 5, pillar: "Firmware & OS Boot", title: "Partitioning, Bootloaders & Dual-Booting", learn: "GPT vs. MBR, EFI System Partition (ESP), GRUB2, ext4 vs. NTFS/APFS", lab: "Map out a clean Linux + Windows dual-boot partition table and recovery plan", deliverable: "Step-by-step USB Live-Boot & Linux Install playbook for any laptop", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 31, phase: 3, week: 5, pillar: "Firmware & OS Boot", title: "Linux Kernel, Drivers & Hardware Inspection", learn: "How the kernel detects PCI/USB hardware via udev, kernel modules & /sys /proc", lab: "Run lscpu, lsblk, uname -a, /proc/cpuinfo, /proc/meminfo in Termux or pwn.college", deliverable: "Linux Hardware Inspection CLI cheat sheet (lspci, lsusb, dmidecode, dmesg, lsmod)", url: "https://pwn.college" },
+          { day: 32, phase: 3, week: 5, pillar: "Low-Level Coding", title: "C Programming Basics: Compiling to Native Code", learn: "Harvard CS50x (2026): C syntax, types, clang compiler & machine binaries", lab: "Write, compile with clang, and run 3 C programs inside Termux", deliverable: "Compiled C programs + notes on preprocessing, compiling, assembling, linking", url: "https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/" },
+          { day: 33, phase: 3, week: 5, pillar: "Low-Level Coding", title: "C Pointers, RAM Addresses & Structs", learn: "Harvard CS50x (2026): Memory addresses, pointers (* &), malloc & free", lab: "Write a C program that allocates a struct on the heap, modifies it via pointer, and frees it", deliverable: "Notes on stack vs. heap, memory leaks, and buffer overflows", url: "https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/" },
+          { day: 34, phase: 3, week: 5, pillar: "Low-Level Coding", title: "Bitwise Operations & Hardware Registers", learn: "Bitmasks (&, |, ^, <<, >>) — how firmware toggles individual hardware pins", lab: "Write a C program simulating an 8-bit hardware status register (power, fan, LED flags)", deliverable: "Working C bitwise register simulator pushed to GitHub", url: "https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/" },
+          { day: 35, phase: 3, week: 5, pillar: "Firmware & OS Boot", title: "Week 5 Review: System Calls & OS Services", learn: "How user programs ask the kernel for disk, network, and display access (syscalls)", lab: "Complete 2 pwn.college Computing 101 syscall/memory exercises in browser", deliverable: "Diagram of User Space vs. Kernel Space vs. Ring 0/Hardware", url: "https://pwn.college" },
+
+          { day: 36, phase: 3, week: 6, pillar: "Firmware & OS Boot", title: "Virtualization, Containers & Hypervisors", learn: "Intel VT-x / AMD-V hardware virtualization, Type 1 vs. Type 2 hypervisors, QEMU/KVM", lab: "Plan a safe local VM lab architecture (Kali + Ubuntu + isolated virtual network)", deliverable: "VM lab blueprint ready to deploy the day you get your laptop/mini PC", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 37, phase: 3, week: 6, pillar: "Power & Thermals", title: "Hardware Benchmarking & Stress Testing", learn: "Measuring CPU/GPU thermals, SSD IOPS, RAM stability, and battery wear", lab: "Build a checklist of free diagnostic tools (MemTest86, CrystalDiskInfo/smartctl, HWiNFO/lm-sensors)", deliverable: "Used/Refurbished Laptop Inspection Checklist (15 checks before trusting a machine)", url: "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/" },
+          { day: 38, phase: 3, week: 6, pillar: "Low-Level Coding", title: "Embedded & Microcontroller Concepts", learn: "How laptops use embedded controllers (I2C, SPI, UART serial buses, GPIO)", lab: "Study UART/I2C/SPI pinouts and how serial consoles debug headless hardware", deliverable: "Hardware bus comparison table (UART vs. I2C vs. SPI vs. PCIe)", url: "https://www.nand2tetris.org/" },
+          { day: 39, phase: 3, week: 6, pillar: "Low-Level Coding", title: "Capstone Day 1: Hardware Diagnostics CLI (Design)", learn: "Design a cross-platform Python/C tool that inspects CPU, RAM, disk, battery & network interfaces", lab: "Initialize repo and write spec + modular collectors for /proc and system APIs", deliverable: "Hardware Diagnostics CLI repo initialized on GitHub", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 40, phase: 3, week: 6, pillar: "Low-Level Coding", title: "Capstone Day 2: Build & Test Diagnostics CLI", learn: "Parse /proc/cpuinfo, /proc/meminfo, disk usage, and uptime cleanly", lab: "Code and run the diagnostics script live inside Termux on your Tab A11+", deliverable: "Working terminal hardware dashboard displaying live device telemetry", url: "https://www.freecodecamp.org/learn/python-v9" },
+          { day: 41, phase: 3, week: 6, pillar: "PC & Laptop Anatomy", title: "Capstone Day 3: Dream Workstation Blueprint", learn: "Combine repairability, upgrade paths, thermals, and Linux compatibility", lab: "Write your exact laptop + portable battlestation build/upgrade spec (CPU, RAM, NVMe, Wi-Fi, OS)", deliverable: "Complete Workstation Build & Upgrade Guide in Obsidian", url: "https://www.ifixit.com/" },
+          { day: 42, phase: 3, week: 6, pillar: "Firmware & OS Boot", title: "Hardware Graduation: Teach-Back Audit", learn: "Verify you can explain every component from power button to OS desktop without notes", lab: "Record or write a 10-step 'What happens when you press Power on a laptop?' mastery guide", deliverable: "Published Hardware Mastery Guide + exported progress backup", url: "https://www.nand2tetris.org/" }
+        ]
+      },
+
+      // =========================================================================
+      // TRACK 3: WEB DESIGN & FULL-STACK INTERNET DEV (42 DAYS / 6 WEEKS)
+      // =========================================================================
+      webdev: {
+        id: "webdev",
+        name: "Web Design & Full-Stack Dev",
+        shortName: "Web Design & Dev",
+        subtitle: "6-week (42-day) roadmap to design polished interfaces, build modern React/TypeScript & backend apps, and deploy fast, secure websites live on the internet with ease.",
+        accent: "sky",
+        phases: [
+          { id: 1, name: "Phase 1: UI/UX & Modern CSS", weeks: "Weeks 1–2 (Days 1–14)", focus: "Visual Design Systems, Typography, CSS Grid/Flexbox, Accessibility & Animations", color: "cyan" },
+          { id: 2, name: "Phase 2: React, TS & Full-Stack", weeks: "Weeks 3–4 (Days 15–28)", focus: "Full Stack Open: Modern JS/TS, React Hooks, REST APIs, Databases & Testing", color: "emerald" },
+          { id: 3, name: "Phase 3: Ship on the Internet", weeks: "Weeks 5–6 (Days 29–42)", focus: "DNS, HTTPS/TLS, Docker, CI/CD, Performance/SEO & Live Production Launch", color: "violet" }
+        ],
+        pillars: ["UI/UX & Visual Design", "Modern CSS & Layout", "Frontend (JS/TS/React)", "Backend & Databases", "Internet Deploy & Ops"],
+        days: [
+          // PHASE 1: UI/UX & MODERN CSS (DAYS 1-14)
+          { day: 1, phase: 1, week: 1, pillar: "UI/UX & Visual Design", title: "Visual Hierarchy, Spacing & Grids", learn: "Core UI rules: 8px spacing scale, contrast ratios, focal points, and scannable layouts", lab: "Wireframe a 3-section personal brand/creator homepage on paper or free Figma", deliverable: "Clean mobile + desktop wireframe with consistent spacing rules", url: "https://www.theodinproject.com/" },
+          { day: 2, phase: 1, week: 1, pillar: "UI/UX & Visual Design", title: "Typography & Color Systems", learn: "Font pairing, fluid type scales (clamp), WCAG AA contrast, and dark/light palettes", lab: "Create a CSS :root design-token file (colors, type sizes, radii, shadows)", deliverable: "Reusable tokens.css stylesheet saved in your web-starter repo", url: "https://www.theodinproject.com/" },
+          { day: 3, phase: 1, week: 1, pillar: "Modern CSS & Layout", title: "Semantic HTML5 & Accessibility (a11y)", learn: "Landmarks (<header>, <main>, <nav>, <article>), ARIA labels, and keyboard navigation", lab: "Build the semantic HTML skeleton of your homepage and audit with Chrome Lighthouse", deliverable: "100% keyboard-navigable HTML page with zero accessibility warnings", url: "https://www.freecodecamp.org/learn/the-odin-project" },
+          { day: 4, phase: 1, week: 1, pillar: "Modern CSS & Layout", title: "Flexbox Mastery for Components", learn: "The Odin Project: Flexbox alignment, wrapping, navbars, and card footers", lab: "Build a responsive navbar, pricing/service cards, and a clean footer with Flexbox", deliverable: "Component library page with 3 Flexbox layouts", url: "https://www.freecodecamp.org/learn/the-odin-project" },
+          { day: 5, phase: 1, week: 1, pillar: "Modern CSS & Layout", title: "CSS Grid for Page Architecture", learn: "The Odin Project: CSS Grid tracks, repeat(auto-fit, minmax()), and bento layouts", lab: "Build a responsive Bento-box portfolio/media gallery using pure CSS Grid", deliverable: "Bento gallery that adapts smoothly from S26 Ultra to Tab A11+ to desktop", url: "https://www.theodinproject.com/" },
+          { day: 6, phase: 1, week: 1, pillar: "Modern CSS & Layout", title: "Responsive Design & Mobile-First Media", learn: "Breakpoints, container queries, responsive images (srcset, aspect-ratio, object-fit)", lab: "Test your layout across narrow phone, tablet, and desktop widths (zero horizontal scroll)", deliverable: "Responsive QA checklist verified on your Tab A11+ and spare iPhone 15", url: "https://www.theodinproject.com/" },
+          { day: 7, phase: 1, week: 1, pillar: "UI/UX & Visual Design", title: "Week 1 Launch: Live Personal Landing Page", learn: "Deploying static sites live via GitHub Pages (free HTTPS)", lab: "Polish and deploy your designed landing page to yourname.github.io", deliverable: "Live, shareable HTTPS URL of your first designed website", url: "https://www.theodinproject.com/" },
+
+          { day: 8, phase: 1, week: 2, pillar: "Modern CSS & Layout", title: "CSS Transitions, Animations & Micro-UX", learn: "GPU-friendly transform/opacity transitions, keyframes, and prefers-reduced-motion", lab: "Add smooth hover states, modal fade-ins, and button feedback to your site", deliverable: "Polished interactive CSS upgrades committed to GitHub", url: "https://www.theodinproject.com/" },
+          { day: 9, phase: 1, week: 2, pillar: "Modern CSS & Layout", title: "Utility-First Styling with Tailwind CSS", learn: "How Tailwind speeds up prototyping with responsive prefixes and design consistency", lab: "Rebuild one of your cards + navbar in Tailwind in half the time", deliverable: "Side-by-side notes on when to use vanilla CSS vs. Tailwind", url: "https://www.theodinproject.com/" },
+          { day: 10, phase: 1, week: 2, pillar: "UI/UX & Visual Design", title: "Forms, Validation & Conversion UX", learn: "Accessible labels, inline error states, focus rings, and clean checkout/contact flows", lab: "Design and code a sleek multi-field contact & booking inquiry form", deliverable: "Accessible, responsive form component with clear feedback states", url: "https://www.theodinproject.com/" },
+          { day: 11, phase: 1, week: 2, pillar: "Frontend (JS/TS/React)", title: "Modern JavaScript: DOM & Events", learn: "Event delegation, querySelector, dataset attributes, and dynamic rendering", lab: "Add a live filterable portfolio/project grid and dark/light theme toggle in JS", deliverable: "Interactive JS theme + filter controls running smoothly", url: "https://www.theodinproject.com/" },
+          { day: 12, phase: 1, week: 2, pillar: "Frontend (JS/TS/React)", title: "Async JavaScript: Promises, Fetch & APIs", learn: "async/await, fetch(), error handling, loading skeletons, and CORS basics", lab: "Connect a live public JSON API (weather, GitHub repos, or quotes) to your page", deliverable: "Dynamic API-powered widget with loading & error states", url: "https://www.theodinproject.com/" },
+          { day: 13, phase: 1, week: 2, pillar: "UI/UX & Visual Design", title: "SEO, OpenGraph & Social Preview Craft", learn: "Meta tags, semantic headings, OpenGraph/Twitter cards, favicons, and Core Web Vitals", lab: "Add full SEO + social share metadata and run a Lighthouse audit (target 90+)", deliverable: "Site scoring 90+ on Performance, Accessibility & SEO", url: "https://www.theodinproject.com/" },
+          { day: 14, phase: 1, week: 2, pillar: "UI/UX & Visual Design", title: "Phase 1 Milestone: Multi-Page Brand Site", learn: "Review design consistency, responsive polish, and clean Git history", lab: "Ship a complete 3-page responsive website (Home, Projects/Services, Contact)", deliverable: "Live deployed 3-page site on GitHub Pages", url: "https://www.theodinproject.com/" },
+
+          // PHASE 2: REACT, TS & FULL-STACK (DAYS 15-28)
+          { day: 15, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "Full Stack Open: How Modern Web Apps Work", learn: "Full Stack Open Part 0: SPAs, HTTP requests, DevTools Network tab & sequence diagrams", lab: "Trace SPA vs. traditional multi-page app requests in Chrome DevTools", deliverable: "Sequence diagram explaining how a React SPA loads and updates data", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 16, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "React Foundations: Components & Props", learn: "Full Stack Open Part 1: JSX, functional components, props, and pure rendering", lab: "Build a modular dashboard UI composed of 4 reusable React components", deliverable: "Working React component tree pushed to GitHub", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 17, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "React State, Events & Hooks", learn: "Full Stack Open Part 1 & 2: useState, immutable updates, and controlled forms", lab: "Build an interactive tracker/CRM list with add, search, and delete state", deliverable: "Stateful React app with zero mutation bugs", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 18, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "Data Fetching & useEffect Patterns", learn: "Full Stack Open Part 2: Syncing UI with REST APIs and handling race conditions", lab: "Wire your React app to fetch and update JSON data with clean error banners", deliverable: "React app with live API sync and loading indicators", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 19, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "TypeScript Fundamentals for Safer Code", learn: "Full Stack Open TypeScript module: interfaces, unions, generics & type narrowing", lab: "Convert your React state & API response models to strict TypeScript", deliverable: "Type-safe React + TypeScript project with zero compiler errors", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 20, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "Client-Side Routing & State Architecture", learn: "Full Stack Open State Management: Context, reducers, and clean URL routing", lab: "Add multi-view navigation and persistent local state to your React app", deliverable: "Multi-view React SPA tested on mobile and tablet", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 21, phase: 2, week: 3, pillar: "Frontend (JS/TS/React)", title: "Week 3 Review: Frontend Architecture Polish", learn: "Code splitting, folder organization, and avoiding prop drilling", lab: "Refactor your React app into clean /components, /hooks, and /services folders", deliverable: "Clean, refactored React + TS repo with README & live preview", url: "https://www.theodinproject.com/" },
+
+          { day: 22, phase: 2, week: 4, pillar: "Backend & Databases", title: "Node.js & Express REST APIs", learn: "Full Stack Open Part 3: Building RESTful routes, middleware, and JSON error handlers", lab: "Build a Node.js/Express CRUD API inside Termux and test endpoints with curl", deliverable: "Working local REST API with GET, POST, PUT, DELETE routes", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 23, phase: 2, week: 4, pillar: "Backend & Databases", title: "Relational Databases & Schema Design", learn: "Full Stack Open Relational Databases: PostgreSQL/SQLite tables, foreign keys & indexes", lab: "Design a normalized 3-table schema (Users, Projects, Items) and connect it to your API", deliverable: "Persistent API backed by a real SQL database", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 24, phase: 2, week: 4, pillar: "Backend & Databases", title: "User Authentication & Protected Routes", learn: "Full Stack Open Part 4: Password hashing, JWT/HttpOnly cookies & role middleware", lab: "Add /register, /login, and auth-protected write routes to your backend", deliverable: "Secured API rejecting unauthorized writes with 401/403 status codes", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 25, phase: 2, week: 4, pillar: "Backend & Databases", title: "Input Validation, CORS & API Security", learn: "Schema validation, rate limiting, strict CORS origins, and environment variables (.env)", lab: "Harden your Express API against malformed payloads, secret leaks, and open CORS", deliverable: "Backend Security Checklist applied directly to your codebase", url: "https://portswigger.net/web-security" },
+          { day: 26, phase: 2, week: 4, pillar: "Backend & Databases", title: "Automated Testing (Unit & Integration)", learn: "Full Stack Open Part 4 & 5: Testing API routes and React components automatically", lab: "Write 5 automated tests verifying auth, database writes, and edge cases", deliverable: "Green test suite running cleanly via CLI", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 27, phase: 2, week: 4, pillar: "Backend & Databases", title: "Connect Frontend to Your Own Backend", learn: "Full Stack Open Part 5: Login flow, token handling, and optimistic UI updates", lab: "Wire your React frontend to your live local Node/SQL backend end-to-end", deliverable: "Full-stack app saving real data from browser UI to SQL database", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 28, phase: 2, week: 4, pillar: "Backend & Databases", title: "Phase 2 Milestone: Full-Stack Demo", learn: "Review end-to-end data flow (UI -> API -> Auth -> SQL -> UI)", lab: "Document API endpoints (method, path, body, response) in your repo README", deliverable: "Complete Full-Stack App v1 with API documentation on GitHub", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+
+          // PHASE 3: INTERNET INFRASTRUCTURE & LIVE DEPLOYMENT (DAYS 29-42)
+          { day: 29, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "Domains, DNS Records & Propagation", learn: "How domain names map to servers: A, AAAA, CNAME, MX, TXT, TTL & nameservers", lab: "Inspect live DNS records with dig/nslookup in Termux and map a custom-domain plan", deliverable: "DNS Cheat Sheet covering every record type needed to launch a live site", url: "https://tryhackme.com/path/outline/presecurity" },
+          { day: 30, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "HTTPS, TLS Certificates & Security Headers", learn: "How TLS handshakes, Let's Encrypt, HSTS, CSP, and X-Frame-Options protect users", lab: "Inspect TLS certs & security headers on 3 live sites using curl -I", deliverable: "Production HTTP Security Headers template for all your future sites", url: "https://portswigger.net/web-security" },
+          { day: 31, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "Reverse Proxies, CDNs & Edge Caching", learn: "How Nginx/Caddy route traffic, terminate TLS, and how CDNs cache static assets globally", lab: "Write a clean Nginx/Caddy reverse-proxy config mapping /api to backend and / to frontend", deliverable: "Annotated Reverse Proxy config file saved in your DevOps notes", url: "https://missing.csail.mit.edu/2026/" },
+          { day: 32, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "Containers & Docker Fundamentals", learn: "Full Stack Open Containers: Dockerfiles, multi-stage builds, and docker-compose", lab: "Write a production Dockerfile and docker-compose.yml for your full-stack app", deliverable: "Clean, minimal Dockerfile & compose config committed to your repo", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 33, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "CI/CD Pipelines with GitHub Actions", learn: "Full Stack Open Continuous Integration: Auto-running linters, tests & deploys on push", lab: "Add a .github/workflows/ci.yml file that runs your tests on every Git push", deliverable: "Green GitHub Actions badge running live on your repository", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 34, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "Static & Edge Hosting (Zero-Cost Production)", learn: "Deploying frontends & serverless functions on free tiers (GitHub Pages / Cloudflare Pages)", lab: "Deploy your React + TS frontend to a live public HTTPS URL with auto-deploys from Git", deliverable: "Live auto-deploying production URL verified on S26 Ultra & iPhone 15", url: "https://www.theodinproject.com/" },
+          { day: 35, phase: 3, week: 5, pillar: "Internet Deploy & Ops", title: "Week 5 Review: Monitoring, Logs & Backups", learn: "Structured logging, uptime checks, database backups, and zero-downtime rollbacks", lab: "Create a 10-point Pre-Launch Production Checklist for client or personal apps", deliverable: "Reusable Production Launch Checklist in Obsidian", url: "https://missing.csail.mit.edu/2026/" },
+
+          { day: 36, phase: 3, week: 6, pillar: "UI/UX & Visual Design", title: "Capstone Day 1: Design Your Flagship Web App", learn: "Scope a real internet product (e.g., creator hub, client portal, or interactive SaaS tool)", lab: "Design wireframes, color/type tokens, and database schema", deliverable: "Flagship App Design Spec & GitHub repo initialized", url: "https://www.theodinproject.com/" },
+          { day: 37, phase: 3, week: 6, pillar: "Frontend (JS/TS/React)", title: "Capstone Day 2: Build Core Frontend UI", learn: "Responsive layout, accessible components, and clean TypeScript state", lab: "Implement main pages, navigation, and interactive flows", deliverable: "Interactive frontend build committed & previewed", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 38, phase: 3, week: 6, pillar: "Backend & Databases", title: "Capstone Day 3: Wire Backend, Auth & Data", learn: "Clean API contracts, validation, and persistent storage", lab: "Connect frontend actions to backend/storage with proper error & empty states", deliverable: "Feature-complete full-stack capstone running cleanly", url: "https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/full-stack" },
+          { day: 39, phase: 3, week: 6, pillar: "Modern CSS & Layout", title: "Capstone Day 4: Visual Polish & Mobile QA", learn: "Micro-interactions, loading states, dark-mode contrast, and touch targets", lab: "Test every screen on Tab A11+, S26 Ultra, and spare iPhone 15 Safari; fix any layout quirks", deliverable: "Zero-overflow, crisp mobile & desktop UI verified across all 3 devices", url: "https://www.theodinproject.com/" },
+          { day: 40, phase: 3, week: 6, pillar: "Internet Deploy & Ops", title: "Capstone Day 5: Security & Speed Audit", learn: "Apply XSS/CSRF/header checks + Lighthouse performance optimization", lab: "Compress assets, verify security headers, and pass CI/CD tests", deliverable: "Audit report showing 90+ Lighthouse scores & clean security headers", url: "https://portswigger.net/web-security" },
+          { day: 41, phase: 3, week: 6, pillar: "Internet Deploy & Ops", title: "Capstone Day 6: Go Live on the Internet", learn: "Production build, custom domain/HTTPS setup, and social preview verification", lab: "Ship your flagship web app live and verify social share cards & mobile loading", deliverable: "Live, public production URL added to your GitHub portfolio", url: "https://www.theodinproject.com/" },
+          { day: 42, phase: 3, week: 6, pillar: "UI/UX & Visual Design", title: "Web Mastery Graduation & Service Playbook", learn: "Package your skills to design, build, and deploy sites for clients or your own brands", lab: "Export your complete study journal & create a 1-page Web Dev Client/Project Template", deliverable: "Live Portfolio + Exported All-Track Tech Mastery Archive", url: "https://www.theodinproject.com/" }
+        ]
+      }
+    };
+
+    const TRACK_ORDER = ["cyber", "hardware", "webdev"];
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage wrapped in try/catch + v1 migration)
+    // =========================================================================
+    const STORAGE_KEY = "full_spectrum_tech_roadmap_v2";
+    const LEGACY_KEY = "code_cyber_roadmap_v1";
+
+    function createEmptyTrackState() {
+      return { completedDays: {}, dayNotes: {}, dayConfidence: {} };
+    }
+
+    const defaultState = {
+      activeTrack: "cyber",
+      tracks: {
+        cyber: createEmptyTrackState(),
+        hardware: createEmptyTrackState(),
+        webdev: createEmptyTrackState()
+      },
+      setupDone: {},
+      dailyMinutes: 90,
+      activeTab: "dashboard",
+      filters: { phase: "all", pillar: "all", status: "all", search: "" },
+      expandedDay: null
+    };
+
+    let state = loadState();
+    let pillarChartInstance = null;
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          // Migrate seamlessly from v1 if user already checked days in Track 1
+          const legacyRaw = localStorage.getItem(LEGACY_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            const migrated = JSON.parse(JSON.stringify(defaultState));
+            migrated.tracks.cyber.completedDays = legacy.completedDays || {};
+            migrated.tracks.cyber.dayNotes = legacy.dayNotes || {};
+            migrated.tracks.cyber.dayConfidence = legacy.dayConfidence || {};
+            migrated.setupDone = legacy.setupDone || {};
+            migrated.dailyMinutes = legacy.dailyMinutes || 90;
+            return migrated;
+          }
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+        const parsed = JSON.parse(raw);
+        const merged = JSON.parse(JSON.stringify(defaultState));
+        merged.activeTrack = TRACKS[parsed.activeTrack] ? parsed.activeTrack : "cyber";
+        merged.setupDone = parsed.setupDone || {};
+        merged.dailyMinutes = parsed.dailyMinutes || 90;
+        merged.activeTab = parsed.activeTab || "dashboard";
+        merged.filters = { ...defaultState.filters, ...(parsed.filters || {}) };
+        merged.expandedDay = parsed.expandedDay || null;
+        TRACK_ORDER.forEach(tid => {
+          if (parsed.tracks && parsed.tracks[tid]) {
+            merged.tracks[tid] = {
+              completedDays: parsed.tracks[tid].completedDays || {},
+              dayNotes: parsed.tracks[tid].dayNotes || {},
+              dayConfidence: parsed.tracks[tid].dayConfidence || {}
+            };
+          }
+        });
+        return merged;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function getActiveTrack() {
+      return TRACKS[state.activeTrack] || TRACKS.cyber;
+    }
+
+    function getActiveTrackState() {
+      return state.tracks[state.activeTrack];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2200);
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getTimeBlocks(minutes) {
+      if (minutes === 60) return { learn: "20m", lab: "30m", log: "10m" };
+      if (minutes === 120) return { learn: "35m", lab: "65m", log: "20m" };
+      return { learn: "25m", lab: "50m", log: "15m" };
+    }
+
+    function getPillarBadgeClasses(pillar) {
+      const map = {
+        "Linux & CLI": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        "Coding & Dev": "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+        "Networking & Web": "bg-sky-500/15 text-sky-300 border-sky-500/30",
+        "Ethical Hacking": "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        "Defense & Systems": "bg-violet-500/15 text-violet-300 border-violet-500/30",
+        "PC & Laptop Anatomy": "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        "Power & Thermals": "bg-orange-500/15 text-orange-300 border-orange-500/30",
+        "Digital Logic & CPU": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        "Firmware & OS Boot": "bg-violet-500/15 text-violet-300 border-violet-500/30",
+        "Low-Level Coding": "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+        "UI/UX & Visual Design": "bg-pink-500/15 text-pink-300 border-pink-500/30",
+        "Modern CSS & Layout": "bg-sky-500/15 text-sky-300 border-sky-500/30",
+        "Frontend (JS/TS/React)": "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+        "Backend & Databases": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        "Internet Deploy & Ops": "bg-violet-500/15 text-violet-300 border-violet-500/30"
+      };
+      return map[pillar] || "bg-slate-700 text-slate-200 border-slate-600";
+    }
+
+    function computeTrackStreak(trackObj, trackState) {
+      let highestDone = 0;
+      for (const d of trackObj.days) {
+        if (trackState.completedDays[d.day]) highestDone = d.day;
+      }
+      let active = 0;
+      for (let i = highestDone; i >= 1; i--) {
+        if (trackState.completedDays[i]) active++;
+        else break;
+      }
+      return active;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function renderAll() {
+      renderTrackSwitcher();
+      renderNav();
+      renderDashboard();
+      renderSchedule();
+      renderSetup();
+      renderVault();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderTrackSwitcher() {
+      let totalDoneAll = 0;
+      let totalDaysAll = 0;
+
+      TRACK_ORDER.forEach(tid => {
+        const t = TRACKS[tid];
+        const ts = state.tracks[tid];
+        const done = t.days.filter(d => ts.completedDays[d.day]).length;
+        totalDoneAll += done;
+        totalDaysAll += t.days.length;
+
+        const badge = document.getElementById(`track-badge-${tid}`);
+        if (badge) badge.textContent = `${done}/${t.days.length}`;
+
+        const btn = document.getElementById(`track-btn-${tid}`);
+        if (btn) {
+          btn.classList.remove("track-active-cyber", "track-active-hardware", "track-active-webdev");
+          if (state.activeTrack === tid) {
+            btn.classList.add(`track-active-${tid}`);
+          }
+        }
+      });
+
+      const pctAll = totalDaysAll > 0 ? Math.round((totalDoneAll / totalDaysAll) * 100) : 0;
+      const allSummary = document.getElementById("all-tracks-summary");
+      if (allSummary) allSummary.textContent = `${totalDoneAll} / ${totalDaysAll} total days (${pctAll}%)`;
+
+      const activeTrack = getActiveTrack();
+      const navSchedLabel = document.getElementById("nav-schedule-label");
+      if (navSchedLabel) navSchedLabel.textContent = `${activeTrack.days.length}-Day Plan`;
+    }
+
+    function renderNav() {
+      const tabs = ["dashboard", "schedule", "setup", "vault"];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (!view || !btn) return;
+        if (state.activeTab === t) {
+          view.classList.remove("hidden");
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-slate-300", "hover:bg-slate-800", "hover:text-white");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-slate-300", "hover:bg-slate-800", "hover:text-white");
+        }
+      });
+    }
+
+    function renderDashboard() {
+      const track = getActiveTrack();
+      const ts = getActiveTrackState();
+
+      document.getElementById("active-track-title").textContent = track.name;
+      document.getElementById("active-track-subtitle").textContent = track.subtitle;
+
+      const completedCount = track.days.filter(d => ts.completedDays[d.day]).length;
+      const pct = Math.round((completedCount / track.days.length) * 100);
+      const streak = computeTrackStreak(track, ts);
+      const setupCount = SETUP_STEPS.filter(s => state.setupDone[s.id]).length;
+      const notesCount = track.days.filter(d => (ts.dayNotes[d.day] || "").trim().length > 0).length;
+
+      document.getElementById("kpi-percent").textContent = `${pct}%`;
+      document.getElementById("kpi-days").textContent = `${completedCount} / ${track.days.length} days`;
+      document.getElementById("kpi-bar").style.width = `${pct}%`;
+      document.getElementById("kpi-streak").textContent = `${streak}`;
+      document.getElementById("kpi-setup").textContent = `${setupCount} / ${SETUP_STEPS.length}`;
+      document.getElementById("kpi-notes").textContent = `${notesCount}`;
+
+      // Pace buttons
+      document.querySelectorAll(".pace-btn").forEach(btn => {
+        const pace = Number(btn.dataset.pace);
+        if (pace === state.dailyMinutes) {
+          btn.classList.add("bg-emerald-600", "text-white");
+          btn.classList.remove("text-slate-300");
+        } else {
+          btn.classList.remove("bg-emerald-600", "text-white");
+          btn.classList.add("text-slate-300");
+        }
+      });
+
+      // Up Next Card
+      const nextDay = track.days.find(d => !ts.completedDays[d.day]);
+      const upNextEl = document.getElementById("up-next-content");
+      const upNextActions = document.getElementById("up-next-actions");
+      const blocks = getTimeBlocks(state.dailyMinutes);
+
+      if (nextDay) {
+        document.getElementById("kpi-week-label").textContent = `Next up: Week ${nextDay.week}, Day ${nextDay.day}`;
+        upNextEl.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">Day ${nextDay.day} &bull; Week ${nextDay.week}</span>
+            <span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getPillarBadgeClasses(nextDay.pillar)}">${escapeHtml(nextDay.pillar)}</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white sm:text-xl">${escapeHtml(nextDay.title)}</h3>
+          <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">${blocks.learn} Learn</div>
+              <p class="mt-1 text-xs text-slate-300 leading-relaxed">${escapeHtml(nextDay.learn)}</p>
+            </div>
+            <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">${blocks.lab} Hands-On Lab</div>
+              <p class="mt-1 text-xs text-slate-300 leading-relaxed">${escapeHtml(nextDay.lab)}</p>
+            </div>
+            <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">${blocks.log} Concrete Deliverable</div>
+              <p class="mt-1 text-xs text-slate-300 leading-relaxed">${escapeHtml(nextDay.deliverable)}</p>
+            </div>
+          </div>
+        `;
+        upNextActions.innerHTML = `
+          <button id="btn-complete-next" data-day="${nextDay.day}" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">
+            <i data-lucide="check" class="h-4 w-4"></i> Mark Day ${nextDay.day} Done
+          </button>
+          <a href="${escapeHtml(nextDay.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-cyan-600/20 border border-cyan-500/40 px-4 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-600/30 transition">
+            <i data-lucide="external-link" class="h-3.5 w-3.5"></i> Launch Free Resource
+          </a>
+          <button id="btn-open-next-schedule" data-day="${nextDay.day}" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+            <i data-lucide="notebook-pen" class="h-3.5 w-3.5"></i> Add Notes in Schedule
+          </button>
+        `;
+      } else {
+        document.getElementById("kpi-week-label").textContent = `All ${track.days.length} days completed!`;
+        upNextEl.innerHTML = `
+          <h3 class="text-xl font-extrabold text-emerald-300">${escapeHtml(track.name)} Complete!</h3>
+          <p class="mt-1 text-sm text-slate-300">You finished every day on this roadmap. Switch to another track at the top or export your complete journal from the Vault tab.</p>
+        `;
+        upNextActions.innerHTML = `
+          <button id="btn-open-vault-done" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">
+            Export Full Study Log
+          </button>
+        `;
+      }
+
+      // Phase Cards
+      document.getElementById("phases-section-heading").textContent = `${track.name} — Phases`;
+      const phaseGrid = document.getElementById("phase-cards-grid");
+      phaseGrid.className = track.phases.length === 3
+        ? "grid grid-cols-1 gap-4 sm:grid-cols-3"
+        : track.phases.length === 5
+          ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4";
+
+      phaseGrid.innerHTML = track.phases.map(p => {
+        const pDays = track.days.filter(d => d.phase === p.id);
+        const pDone = pDays.filter(d => ts.completedDays[d.day]).length;
+        const pPct = Math.round((pDone / pDays.length) * 100);
+        const barColors = {
+          emerald: "from-emerald-500 to-teal-400",
+          cyan: "from-cyan-500 to-sky-400",
+          amber: "from-amber-500 to-orange-400",
+          violet: "from-violet-500 to-fuchsia-400"
+        };
+        return `
+          <button data-jump-phase="${p.id}" class="phase-jump-card glass-card rounded-2xl p-4 text-left hover:border-slate-500 transition group">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-400">${escapeHtml(p.weeks)}</span>
+              <span class="text-xs font-bold text-white">${pDone}/${pDays.length}</span>
+            </div>
+            <h3 class="mt-1.5 text-sm font-bold text-white group-hover:text-emerald-300 transition">${escapeHtml(p.name)}</h3>
+            <p class="mt-1 text-xs text-slate-400 line-clamp-2">${escapeHtml(p.focus)}</p>
+            <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full rounded-full bg-gradient-to-r ${barColors[p.color] || barColors.emerald} transition-all duration-300" style="width: ${pPct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      renderPillarChart();
+    }
+
+    function renderPillarChart() {
+      const canvas = document.getElementById("pillarChart");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      const track = getActiveTrack();
+      const ts = getActiveTrackState();
+
+      const data = track.pillars.map(pillar => {
+        const total = track.days.filter(d => d.pillar === pillar).length;
+        const done = track.days.filter(d => d.pillar === pillar && ts.completedDays[d.day]).length;
+        return total > 0 ? Math.round((done / total) * 100) : 0;
+      });
+
+      if (pillarChartInstance) {
+        pillarChartInstance.data.labels = track.pillars;
+        pillarChartInstance.data.datasets[0].data = data;
+        pillarChartInstance.update();
+        return;
+      }
+
+      pillarChartInstance = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: track.pillars,
+          datasets: [{
+            label: "% Complete",
+            data: data,
+            backgroundColor: [
+              "rgba(16, 185, 129, 0.8)",
+              "rgba(6, 182, 212, 0.8)",
+              "rgba(14, 165, 233, 0.8)",
+              "rgba(245, 158, 11, 0.8)",
+              "rgba(139, 92, 246, 0.8)"
+            ],
+            borderRadius: 6,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% complete` } }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 100,
+              grid: { color: "rgba(51, 65, 85, 0.4)" },
+              ticks: { color: "#94a3b8", font: { size: 11 }, callback: v => v + "%" }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: "#e2e8f0", font: { size: 11, weight: "600" } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderSchedule() {
+      const track = getActiveTrack();
+      const ts = getActiveTrackState();
+
+      // Build dynamic Phase filter buttons for active track
+      const phaseBar = document.getElementById("phase-filter-bar");
+      const phaseButtons = [
+        `<button data-phase="all" class="phase-filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition ${state.filters.phase === "all" ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}">All Phases</button>`
+      ];
+      track.phases.forEach(p => {
+        const isSel = String(state.filters.phase) === String(p.id);
+        phaseButtons.push(`<button data-phase="${p.id}" class="phase-filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition ${isSel ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}">Phase ${p.id}</button>`);
+      });
+      phaseBar.innerHTML = phaseButtons.join("");
+
+      // Build dynamic Pillar dropdown for active track
+      const pillarSelect = document.getElementById("pillar-select");
+      if (!track.pillars.includes(state.filters.pillar)) {
+        state.filters.pillar = "all";
+      }
+      pillarSelect.innerHTML = `<option value="all">All ${track.pillars.length} Pillars</option>` +
+        track.pillars.map(p => `<option value="${escapeHtml(p)}" ${state.filters.pillar === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("");
+
+      document.getElementById("status-select").value = state.filters.status;
+
+      const q = (state.filters.search || "").trim().toLowerCase();
+      const filtered = track.days.filter(d => {
+        if (state.filters.phase !== "all" && String(d.phase) !== String(state.filters.phase)) return false;
+        if (state.filters.pillar !== "all" && d.pillar !== state.filters.pillar) return false;
+        const isDone = !!ts.completedDays[d.day];
+        if (state.filters.status === "done" && !isDone) return false;
+        if (state.filters.status === "todo" && isDone) return false;
+        if (q) {
+          const hay = `${d.day} ${d.title} ${d.pillar} ${d.learn} ${d.lab} ${d.deliverable} ${ts.dayNotes[d.day] || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("schedule-count-label").textContent = `${track.shortName}: Showing ${filtered.length} of ${track.days.length} days`;
+
+      const container = document.getElementById("schedule-list");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center">
+            <p class="text-sm font-semibold text-slate-300">No days match your current filter.</p>
+            <button id="btn-clear-filters" class="mt-3 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500">Clear Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const weeksMap = {};
+      filtered.forEach(d => {
+        if (!weeksMap[d.week]) weeksMap[d.week] = [];
+        weeksMap[d.week].push(d);
+      });
+
+      const blocks = getTimeBlocks(state.dailyMinutes);
+
+      container.innerHTML = Object.keys(weeksMap).map(weekNum => {
+        const wDays = weeksMap[weekNum];
+        const phaseObj = track.phases.find(p => p.id === wDays[0].phase);
+        const wDone = wDays.filter(d => ts.completedDays[d.day]).length;
+
+        const cardsHtml = wDays.map(d => {
+          const isDone = !!ts.completedDays[d.day];
+          const isExpanded = state.expandedDay === d.day;
+          const noteVal = ts.dayNotes[d.day] || "";
+          const conf = ts.dayConfidence[d.day] || 0;
+          const hasNote = noteVal.trim().length > 0;
+
+          const ratingButtons = [1, 2, 3, 4, 5].map(n => `
+            <button type="button" data-rate-day="${d.day}" data-rate-val="${n}" class="rate-btn h-7 w-7 rounded-lg text-xs font-bold transition ${conf >= n ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}">${n}</button>
+          `).join("");
+
+          return `
+            <article id="day-card-${d.day}" class="rounded-2xl border transition ${isDone ? "border-emerald-500/40 bg-emerald-950/20" : "border-slate-800 bg-slate-900/80 hover:border-slate-700"} p-4">
+              <div class="flex items-start gap-3">
+                <button type="button" data-toggle-day="${d.day}" aria-label="Mark Day ${d.day} complete" class="day-check-btn mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition ${isDone ? "border-emerald-500 bg-emerald-500 text-slate-950" : "border-slate-600 bg-slate-950 text-transparent hover:border-emerald-400"}">
+                  <i data-lucide="check" class="h-4 w-4"></i>
+                </button>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-extrabold ${isDone ? "text-emerald-400" : "text-slate-300"}">DAY ${d.day}</span>
+                      <span class="rounded-full border px-2 py-0.5 text-[11px] font-semibold ${getPillarBadgeClasses(d.pillar)}">${escapeHtml(d.pillar)}</span>
+                      ${hasNote ? `<span class="rounded-full bg-violet-500/20 px-2 py-0.5 text-[11px] font-semibold text-violet-300">Note saved</span>` : ""}
+                      ${conf > 0 ? `<span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">Confidence ${conf}/5</span>` : ""}
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-slate-700 transition">
+                        Open Lab <i data-lucide="external-link" class="h-3 w-3"></i>
+                      </a>
+                      <button type="button" data-expand-day="${d.day}" class="expand-day-btn inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 transition">
+                        ${isExpanded ? "Hide Tracker" : "Track & Notes"}
+                      </button>
+                    </div>
+                  </div>
+
+                  <h4 class="mt-1.5 text-sm font-bold ${isDone ? "text-slate-400 line-through" : "text-white"} sm:text-base">${escapeHtml(d.title)}</h4>
+
+                  <div class="mt-2.5 grid grid-cols-1 gap-2 text-xs md:grid-cols-3">
+                    <div class="rounded-lg bg-slate-950/70 px-3 py-2 border border-slate-800/80">
+                      <span class="font-bold text-cyan-400">${blocks.learn} Learn:</span>
+                      <span class="text-slate-300"> ${escapeHtml(d.learn)}</span>
+                    </div>
+                    <div class="rounded-lg bg-slate-950/70 px-3 py-2 border border-slate-800/80">
+                      <span class="font-bold text-amber-400">${blocks.lab} Lab:</span>
+                      <span class="text-slate-300"> ${escapeHtml(d.lab)}</span>
+                    </div>
+                    <div class="rounded-lg bg-slate-950/70 px-3 py-2 border border-slate-800/80">
+                      <span class="font-bold text-emerald-400">${blocks.log} Deliverable:</span>
+                      <span class="text-slate-300"> ${escapeHtml(d.deliverable)}</span>
+                    </div>
+                  </div>
+
+                  ${isExpanded ? `
+                    <div class="mt-3 rounded-xl border border-slate-700/80 bg-slate-950/90 p-3.5 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-300">Confidence Level (1 = Needs Review, 5 = Solid):</span>
+                        <div class="flex items-center gap-1.5">${ratingButtons}</div>
+                      </div>
+                      <div>
+                        <label for="note-input-${d.day}" class="block text-xs font-semibold text-slate-300 mb-1">Daily Progress Log, Commands, Hardware Pinouts &amp; Writeup Notes:</label>
+                        <textarea id="note-input-${d.day}" data-note-day="${d.day}" rows="3" placeholder="Paste key commands, hardware specs, live URLs, or questions to revisit..." class="day-note-input w-full rounded-xl border border-slate-700 bg-slate-900 p-2.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">${escapeHtml(noteVal)}</textarea>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-400">Week ${weekNum}</h3>
+                <span class="text-xs text-slate-400">&bull; ${escapeHtml(phaseObj ? phaseObj.name : "")}</span>
+              </div>
+              <span class="text-xs font-semibold text-slate-400">${wDone} / ${wDays.length} done</span>
+            </div>
+            <div class="space-y-2.5">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSetup() {
+      const doneCount = SETUP_STEPS.filter(s => state.setupDone[s.id]).length;
+      document.getElementById("setup-progress-badge").textContent = `${doneCount} / ${SETUP_STEPS.length} Ready`;
+
+      const listEl = document.getElementById("setup-checklist");
+      listEl.innerHTML = SETUP_STEPS.map(s => {
+        const isDone = !!state.setupDone[s.id];
+        return `
+          <div class="flex items-start gap-3 rounded-xl border p-3.5 transition ${isDone ? "border-emerald-500/40 bg-emerald-950/20" : "border-slate-800 bg-slate-900/70"}">
+            <button type="button" data-setup-id="${s.id}" class="setup-check-btn mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${isDone ? "border-emerald-500 bg-emerald-500 text-slate-950" : "border-slate-600 bg-slate-950 text-transparent hover:border-emerald-400"}">
+              <i data-lucide="check" class="h-3.5 w-3.5"></i>
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">${escapeHtml(s.device)}</span>
+                <span class="text-sm font-semibold ${isDone ? "text-slate-400 line-through" : "text-white"}">${escapeHtml(s.title)}</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">${escapeHtml(s.detail)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderVault() {
+      const grid = document.getElementById("resource-vault-grid");
+      grid.innerHTML = RESOURCES.map(r => `
+        <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/80 p-4 hover:border-cyan-500/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">${escapeHtml(r.track)} &bull; ${escapeHtml(r.category)}</span>
+              <i data-lucide="external-link" class="h-3.5 w-3.5 text-slate-500 group-hover:text-cyan-300"></i>
+            </div>
+            <h3 class="mt-1 text-sm font-bold text-white group-hover:text-emerald-300 transition">${escapeHtml(r.name)}</h3>
+            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">${escapeHtml(r.desc)}</p>
+          </div>
+        </a>
+      `).join("");
+
+      // Consolidated Study Journal across all 3 tracks
+      const entries = [];
+      TRACK_ORDER.forEach(tid => {
+        const t = TRACKS[tid];
+        const ts = state.tracks[tid];
+        t.days.forEach(d => {
+          if ((ts.dayNotes[d.day] || "").trim().length > 0) {
+            entries.push({ trackId: tid, trackName: t.shortName, day: d, note: ts.dayNotes[d.day] });
+          }
+        });
+      });
+
+      document.getElementById("journal-count-badge").textContent = `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
+
+      const journalEl = document.getElementById("study-journal-list");
+      if (entries.length === 0) {
+        journalEl.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-700 p-6 text-center text-xs text-slate-400">
+            No study notes logged yet. Open any day on any of the 3 roadmaps and click <strong>Track &amp; Notes</strong> to start building your writeup archive.
+          </div>
+        `;
+      } else {
+        journalEl.innerHTML = entries.map(e => `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold uppercase text-cyan-300">${escapeHtml(e.trackName)}</span>
+                <span class="text-xs font-extrabold text-emerald-400">Day ${e.day.day}</span>
+                <span class="text-sm font-bold text-white">${escapeHtml(e.day.title)}</span>
+              </div>
+              <button type="button" data-jump-track="${e.trackId}" data-jump-day="${e.day.day}" class="jump-day-btn text-xs font-semibold text-cyan-300 hover:underline">Edit in Schedule &rarr;</button>
+            </div>
+            <p class="mt-2 whitespace-pre-wrap text-xs text-slate-300 leading-relaxed">${escapeHtml(e.note)}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    // =========================================================================
+    // EXPORT & IMPORT
+    // =========================================================================
+    function downloadBlob(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportObsidianMarkdown() {
+      let md = `# Full-Spectrum Tech Mastery — All 3 Roadmaps Log\n\n`;
+      md += `- **Daily Pace:** ${state.dailyMinutes} min/day\n\n`;
+
+      TRACK_ORDER.forEach(tid => {
+        const t = TRACKS[tid];
+        const ts = state.tracks[tid];
+        const doneCount = t.days.filter(d => ts.completedDays[d.day]).length;
+        md += `## ${t.name} (${doneCount}/${t.days.length} days)\n\n`;
+        t.phases.forEach(p => {
+          md += `### ${p.name} (${p.weeks})\n\n`;
+          t.days.filter(d => d.phase === p.id).forEach(d => {
+            const mark = ts.completedDays[d.day] ? "x" : " ";
+            const conf = ts.dayConfidence[d.day] ? ` | Confidence: ${ts.dayConfidence[d.day]}/5` : "";
+            md += `- [${mark}] **Day ${d.day}: ${d.title}** (${d.pillar}${conf})\n`;
+            md += `  - Deliverable: ${d.deliverable}\n`;
+            md += `  - Resource: ${d.url}\n`;
+            if ((ts.dayNotes[d.day] || "").trim()) {
+              md += `  - Notes: ${ts.dayNotes[d.day].trim().replace(/\n/g, " ")}\n`;
+            }
+          });
+          md += `\n`;
+        });
+      });
+
+      downloadBlob("full_spectrum_tech_mastery_log.md", md, "text/markdown;charset=utf-8");
+      showToast("Exported Obsidian Markdown (.md)");
+    }
+
+    function exportCSV() {
+      const headers = ["Track", "Day", "Week", "Phase", "Pillar", "Title", "Completed", "Confidence", "Learn", "Lab", "Deliverable", "ResourceURL", "Notes"];
+      const csvEscape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [headers.join(",")];
+      TRACK_ORDER.forEach(tid => {
+        const t = TRACKS[tid];
+        const ts = state.tracks[tid];
+        t.days.forEach(d => {
+          rows.push([
+            t.name, d.day, d.week, d.phase, d.pillar, d.title,
+            ts.completedDays[d.day] ? "Yes" : "No",
+            ts.dayConfidence[d.day] || "",
+            d.learn, d.lab, d.deliverable, d.url,
+            ts.dayNotes[d.day] || ""
+          ].map(csvEscape).join(","));
+        });
+      });
+      downloadBlob("full_spectrum_tech_mastery.csv", rows.join("\n"), "text/csv;charset=utf-8");
+      showToast("Exported CSV for all 3 roadmaps");
+    }
+
+    function exportJSON() {
+      downloadBlob("full_spectrum_tech_backup.json", JSON.stringify(state, null, 2), "application/json");
+      showToast("Downloaded JSON backup");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+
+      // Track Switcher Buttons
+      document.querySelectorAll(".track-switch-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTrack = btn.dataset.track;
+          state.filters = { phase: "all", pillar: "all", status: "all", search: "" };
+          state.expandedDay = null;
+          const searchEl = document.getElementById("search-input");
+          if (searchEl) searchEl.value = "";
+          saveState();
+          renderAll();
+          showToast(`Switched to ${getActiveTrack().name}`);
+        });
+      });
+
+      // Primary Nav Tabs
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Dashboard quick nav buttons
+      document.getElementById("btn-goto-setup").addEventListener("click", () => {
+        state.activeTab = "setup";
+        saveState();
+        renderAll();
+      });
+      document.getElementById("btn-goto-vault").addEventListener("click", () => {
+        state.activeTab = "vault";
+        saveState();
+        renderAll();
+      });
+
+      // Pace selector
+      document.querySelectorAll(".pace-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.dailyMinutes = Number(btn.dataset.pace);
+          saveState();
+          renderAll();
+          showToast(`Daily pace set to ${state.dailyMinutes} min/day`);
+        });
+      });
+
+      // Delegated clicks inside main
+      document.querySelector("main").addEventListener("click", e => {
+        const ts = getActiveTrackState();
+        const track = getActiveTrack();
+
+        const phaseFilterBtn = e.target.closest(".phase-filter-btn");
+        if (phaseFilterBtn) {
+          state.filters.phase = phaseFilterBtn.dataset.phase;
+          saveState();
+          renderSchedule();
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+
+        const completeNext = e.target.closest("#btn-complete-next");
+        if (completeNext) {
+          const dayNum = Number(completeNext.dataset.day);
+          ts.completedDays[dayNum] = true;
+          saveState();
+          renderAll();
+          showToast(`${track.shortName} — Day ${dayNum} complete!`);
+          return;
+        }
+
+        const openNextSched = e.target.closest("#btn-open-next-schedule");
+        if (openNextSched) {
+          const dayNum = Number(openNextSched.dataset.day);
+          const dayObj = track.days.find(d => d.day === dayNum);
+          state.activeTab = "schedule";
+          state.filters.phase = dayObj ? String(dayObj.phase) : "all";
+          state.filters.status = "all";
+          state.filters.pillar = "all";
+          state.expandedDay = dayNum;
+          saveState();
+          renderAll();
+          setTimeout(() => {
+            const el = document.getElementById(`day-card-${dayNum}`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+          return;
+        }
+
+        if (e.target.closest("#btn-open-vault-done")) {
+          state.activeTab = "vault";
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const phaseJump = e.target.closest(".phase-jump-card");
+        if (phaseJump) {
+          state.activeTab = "schedule";
+          state.filters.phase = phaseJump.dataset.jumpPhase;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const dayCheck = e.target.closest(".day-check-btn");
+        if (dayCheck) {
+          const dayNum = Number(dayCheck.dataset.toggleDay);
+          ts.completedDays[dayNum] = !ts.completedDays[dayNum];
+          saveState();
+          renderAll();
+          showToast(ts.completedDays[dayNum] ? `Day ${dayNum} completed!` : `Day ${dayNum} unchecked`);
+          return;
+        }
+
+        const expandBtn = e.target.closest(".expand-day-btn");
+        if (expandBtn) {
+          const dayNum = Number(expandBtn.dataset.expandDay);
+          state.expandedDay = state.expandedDay === dayNum ? null : dayNum;
+          saveState();
+          renderSchedule();
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+
+        const rateBtn = e.target.closest(".rate-btn");
+        if (rateBtn) {
+          const dayNum = Number(rateBtn.dataset.rateDay);
+          const val = Number(rateBtn.dataset.rateVal);
+          ts.dayConfidence[dayNum] = val;
+          saveState();
+          renderSchedule();
+          if (window.lucide) window.lucide.createIcons();
+          showToast(`Day ${dayNum} confidence set to ${val}/5`);
+          return;
+        }
+
+        const setupBtn = e.target.closest(".setup-check-btn");
+        if (setupBtn) {
+          const sid = setupBtn.dataset.setupId;
+          state.setupDone[sid] = !state.setupDone[sid];
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const clearFilters = e.target.closest("#btn-clear-filters");
+        if (clearFilters) {
+          state.filters = { phase: "all", pillar: "all", status: "all", search: "" };
+          document.getElementById("search-input").value = "";
+          saveState();
+          renderSchedule();
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+
+        const jumpDay = e.target.closest(".jump-day-btn");
+        if (jumpDay) {
+          const tid = jumpDay.dataset.jumpTrack || state.activeTrack;
+          const dayNum = Number(jumpDay.dataset.jumpDay);
+          state.activeTrack = TRACKS[tid] ? tid : state.activeTrack;
+          state.activeTab = "schedule";
+          state.filters = { phase: "all", pillar: "all", status: "all", search: "" };
+          document.getElementById("search-input").value = "";
+          state.expandedDay = dayNum;
+          saveState();
+          renderAll();
+          setTimeout(() => {
+            const el = document.getElementById(`day-card-${dayNum}`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+          return;
+        }
+      });
+
+      // Delegated note typing
+      document.querySelector("main").addEventListener("input", e => {
+        if (e.target.classList.contains("day-note-input")) {
+          const dayNum = Number(e.target.dataset.noteDay);
+          const ts = getActiveTrackState();
+          const track = getActiveTrack();
+          ts.dayNotes[dayNum] = e.target.value;
+          saveState();
+          const notesCount = track.days.filter(d => (ts.dayNotes[d.day] || "").trim().length > 0).length;
+          document.getElementById("kpi-notes").textContent = `${notesCount}`;
+        }
+      });
+
+      // Schedule dropdown & search filters
+      document.getElementById("pillar-select").addEventListener("change", e => {
+        state.filters.pillar = e.target.value;
+        saveState();
+        renderSchedule();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById("status-select").addEventListener("change", e => {
+        state.filters.status = e.target.value;
+        saveState();
+        renderSchedule();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.filters.search = e.target.value;
+        saveState();
+        renderSchedule();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Vault Export / Import / Reset
+      document.getElementById("btn-export-md").addEventListener("click", exportObsidianMarkdown);
+      document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+      document.getElementById("btn-export-json").addEventListener("click", exportJSON);
+
+      document.getElementById("input-import-json").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (typeof imported === "object" && imported !== null) {
+              const merged = JSON.parse(JSON.stringify(defaultState));
+              if (imported.tracks) {
+                merged.activeTrack = TRACKS[imported.activeTrack] ? imported.activeTrack : "cyber";
+                TRACK_ORDER.forEach(tid => {
+                  if (imported.tracks[tid]) {
+                    merged.tracks[tid] = {
+                      completedDays: imported.tracks[tid].completedDays || {},
+                      dayNotes: imported.tracks[tid].dayNotes || {},
+                      dayConfidence: imported.tracks[tid].dayConfidence || {}
+                    };
+                  }
+                });
+              } else if (imported.completedDays) {
+                // Support restoring v1 backups cleanly
+                merged.tracks.cyber.completedDays = imported.completedDays || {};
+                merged.tracks.cyber.dayNotes = imported.dayNotes || {};
+                merged.tracks.cyber.dayConfidence = imported.dayConfidence || {};
+              }
+              merged.setupDone = imported.setupDone || {};
+              merged.dailyMinutes = imported.dailyMinutes || 90;
+              state = merged;
+              saveState();
+              renderAll();
+              showToast("Progress restored from JSON!");
+            }
+          } catch (err) {
+            showToast("Invalid JSON backup file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Reset modal
+      const resetModal = document.getElementById("reset-modal");
+      document.getElementById("btn-open-reset").addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+        resetModal.classList.add("flex");
+      });
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+      });
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(defaultState));
+        saveState();
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+        renderAll();
+        showToast("All progress reset");
+      });
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('Service worker registration skipped:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
